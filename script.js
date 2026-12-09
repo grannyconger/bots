@@ -90,12 +90,53 @@
     det.append(sum, ol);
     return det;
   }
+  // Night-before packing checklist. Checks are saved on this device, per team and event.
+  const packKey = e => `gmc-bots-pack:${team.id}:${e.date}:${slug(e.name)}`;
+  const packed = e => { try { return new Set(JSON.parse(localStorage.getItem(packKey(e)) || '[]')); } catch { return new Set(); } };
+  function packItems(e) {
+    const fill = { arrive: e.arrive, pickup: e.pickup, venue: e.venue, notebook: e.notebook ? ` (due ${e.notebook})` : ' (check the deadline with the coach)' };
+    return (d.checklist || []).filter(g => g.only !== 'overnight' || e.endDate).map(g => ({
+      group: g.group,
+      items: g.items.filter(t => !/\{(arrive|pickup)\}/.test(t) || !/TBA/.test(t.replace(/\{(\w+)\}/g, (_, k) => fill[k] || '')))
+        .map(t => t.replace(/\{(\w+)\}/g, (_, k) => fill[k] ?? ''))
+    })).filter(g => g.items.length);
+  }
+  const packLabel = e => { const total = packItems(e).reduce((n, g) => n + g.items.length, 0), done = [...packed(e)].length; return done ? `Packing checklist · ${Math.min(done, total)}/${total}` : 'Packing checklist'; };
+  function openPack(e) {
+    const dlg = $('#pack'), body = dlg.querySelector('.pack-body'), count = dlg.querySelector('.pack-count');
+    dlg.querySelector('.pack-sub').textContent = `${team.name} · ${e.name} · ${dateText(e)}`;
+    const groups = packItems(e), total = groups.reduce((n, g) => n + g.items.length, 0);
+    let have = packed(e);
+    const save = () => {
+      try { localStorage.setItem(packKey(e), JSON.stringify([...have])); } catch { /* checks last this visit only */ }
+      const n = groups.reduce((k, g) => k + g.items.filter(t => have.has(t)).length, 0);
+      count.textContent = n === total ? `All packed. ${e.arrive !== 'TBA' ? `Arrive by ${e.arrive}.` : 'Have a great trip.'}` : `${n} of ${total} packed`;
+      count.classList.toggle('done', n === total);
+      document.querySelectorAll(`[data-pack="${packKey(e)}"]`).forEach(b => { b.textContent = packLabel(e); });
+    };
+    body.replaceChildren();
+    groups.forEach(g => {
+      const sec = el('fieldset', 'pack-group'); sec.append(el('legend', '', g.group));
+      g.items.forEach(t => {
+        const lab = el('label', 'pack-item'), box = el('input'); box.type = 'checkbox'; box.checked = have.has(t);
+        box.addEventListener('change', () => { box.checked ? have.add(t) : have.delete(t); save(); });
+        lab.append(box, el('span', '', t)); sec.append(lab);
+      });
+      body.append(sec);
+    });
+    dlg.querySelector('.pack-clear').onclick = () => { have = new Set(); body.querySelectorAll('input').forEach(b => { b.checked = false; }); save(); };
+    save();
+    dlg.showModal(); body.scrollTop = 0;
+  }
+
   function actions(e) {
     const box = el('div', 'actions');
     const add = el('button', 'btn primary', 'Add to calendar'); add.type = 'button';
     add.addEventListener('click', () => { ics([e], `${slug(e.name)}.ics`); saved(box, `Calendar file saved for ${fmt(e.date, { month: 'long', day: 'numeric' })}. If your calendar didn’t open, open the downloaded file to add it.`); });
     const dir = el('a', 'btn quiet', 'Directions'); dir.href = maps(e.address); dir.target = '_blank'; dir.rel = 'noopener noreferrer';
-    box.append(add, dir);
+    const pack = el('button', 'btn pack-btn', packLabel(e)); pack.type = 'button'; pack.dataset.pack = packKey(e);
+    pack.addEventListener('click', () => openPack(e));
+    box.append(add, dir, pack);
     return box;
   }
 

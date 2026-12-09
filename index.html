@@ -11,7 +11,9 @@
   <meta property="og:title" content="GMC Robotics: tournament guide for families">
   <meta property="og:description" content="Dates, times and directions for every GMC Robotics tournament this season.">
   <meta property="og:url" content="https://www.coachw.club/bots/">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
@@ -52,6 +54,24 @@
     <a id="contact" href="mailto:">Email Coach Weaver</a>
     <p class="small"><span data-school>Greer Middle College Charter High School</span>, Taylors, SC</p>
   </footer>
+
+  <dialog id="pack" class="pack" aria-labelledby="pack-title">
+    <form method="dialog" class="pack-inner">
+      <div class="pack-head">
+        <div>
+          <h2 id="pack-title">Packing checklist</h2>
+          <p class="pack-sub"></p>
+        </div>
+        <button class="pack-x" value="close" aria-label="Close checklist">×</button>
+      </div>
+      <div class="pack-body"></div>
+      <div class="pack-foot">
+        <p class="pack-count" role="status"></p>
+        <button type="button" class="pack-clear">Uncheck all</button>
+        <button class="btn primary" value="done">Done</button>
+      </div>
+    </form>
+  </dialog>
 
   <noscript><p class="wrap">Turn on JavaScript to see the event schedule.</p></noscript>
   <script src="config.js"></script>

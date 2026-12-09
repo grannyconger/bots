@@ -8,6 +8,46 @@ window.CLUB = {
   contact: { name: 'Coach Weaver', email: 'bweaver@greermiddlecollege.org' },
   food: 'Students bring their own food and drinks. Parents can buy food, snacks or drinks for the team and earn Blazer Barter parent service hours ($10 = 1 hour).',
 
+  /* The night-before packing checklist, shown for every event.
+     {arrive}, {pickup}, {venue} and {notebook} fill in from the event.
+     only: 'overnight' shows a group for multi-day events only. */
+  checklist: [
+    { group: 'Robot', items: [
+      'Fits inside 18 × 18 × 18 in at the start',
+      'Both sets of license plates, red and blue',
+      'Every V5 battery charged',
+      'Controller charged and paired with the robot',
+      'Checked against the Robot Inspection Sheet'
+    ] },
+    { group: 'Code and tools', items: [
+      'Final driver and coding programs on the robot brain',
+      'Laptop, charger and USB cable, code backed up',
+      'Battery charger and an extension cord',
+      'Tool kit: hex keys, wrenches, screwdriver',
+      'Spares: screws, nuts, zip ties, a motor and cables'
+    ] },
+    { group: 'Judging', items: [
+      'Engineering notebook submitted{notebook}',
+      'Interview practiced, with every student speaking'
+    ] },
+    { group: 'Student', items: [
+      'Eye protection for drivers (glasses count)',
+      'Food, snacks and a water bottle',
+      'Phone and charger',
+      'A jacket or layers and comfortable shoes',
+      'RECF release form done this season'
+    ] },
+    { group: 'Overnight', only: 'overnight', items: [
+      'Clothes for each day and toiletries',
+      'Medications and a copy of the insurance card',
+      'Money for meals'
+    ] },
+    { group: 'Getting there', items: [
+      'Alarm set to arrive by {arrive} at {venue}',
+      'Ride home planned for about {pickup}'
+    ] }
+  ],
+
   // id is used in links, like coachw.club/bots/#robros
   teams: [
     { id: 'robros', code: 'S', name: 'Robros', number: '95059S' },
@@ -29,6 +69,7 @@ window.CLUB = {
       venue: 'JL Mann High School', address: '160 Fairforest Way, Greenville, SC 29607',
       arrive: '7:30 AM', pickup: '4:30 PM', day: { start: '07:30', end: '16:30' },
       parking: 'Park in the student lot or the main front lot. Enter at the main entrance.',
+      notebook: 'Fri, Dec 11, 11:59 PM',
       teams: ['S', 'W'],
       schedule: [
         ['7:30 AM', 'Doors open. Inspection and registration'],
@@ -44,6 +85,7 @@ window.CLUB = {
       venue: 'Pickens County Career and Technology Center', address: '990 Chastain Rd, Liberty, SC 29657',
       arrive: '7:30 AM', pickup: '3:30 PM', day: { start: '07:30', end: '15:30' },
       parking: 'Use the second entrance by the PCCTC sign and park in the back lot on the left. Not the bus loop or the car loop.',
+      notebook: 'Mon, Jan 11',
       teams: ['D', 'S', 'W'],
       schedule: [
         ['7:30 AM', 'Doors open. Inspections until 8:30'],
@@ -107,6 +149,7 @@ window.CLUB = {
       venue: 'River Bluff High School', address: '320 Corley Mill Road, Lexington, SC 29072',
       arrive: 'Fri 4:15 PM', pickup: 'Sat 5:45 PM',
       parking: 'Cars use entrance A and come in through door 2. Please don’t arrive before 4:15 on Friday: traffic on Corley Mill is heavy after school lets out.',
+      notebook: 'Wed, Mar 3, 11:59 PM',
       teams: ['D', 'S', 'W'], qualifyOnly: true, qualified: [],
       schedule: [
         ['day', 'Fri, Mar 5'],
