@@ -29,3 +29,14 @@ npm run dev
 Then open `http://localhost:4173`. Run `npm run check` to check the scripts for errors.
 
 `calendar.html` and `faq.html` only redirect to the main page so old links keep working.
+
+## Game guide (`/game/`)
+
+A plain-language guide to the RECF Achieve game Pinnacle, for students and families, at `coachw.club/bots/game/`.
+
+- **Content:** `game/rules.js` holds every rule from the manual by number, in plain words, plus the worked examples, glossary, Q&A summaries and version history. Pages render from it, so edit that one file when RECF updates the manual. Each rule number links to RECF's official wording. Never paste the manual's exact text or images, because they are RECF's copyright.
+- **Pages:** overview (`index.html`), `scoring`, `matches`, `robot`, `event`, `glossary`, `qa` and `manual` (the official manual embedded from RECF, with download links). Shared code is `game.js` and `game.css`.
+- **Search:** press `/` or Ctrl+K on any guide page to search rules, terms and Q&A.
+- **Videos:** on the overview page, each `data-video` holds a YouTube video ID. They are unofficial and load only after a tap.
+- **Rules chat:** hidden until `game/chat-config.js` has an `endpoint`. Setup steps are in `relay/README.md`. Never put an API key in the site.
+- **Updating for a new manual version:** change `version`, `versionDate`, `checked` and the URLs at the top of `rules.js`, update the changed rules, add a line to `changes`, and add new Q&A answers to `qa`.
