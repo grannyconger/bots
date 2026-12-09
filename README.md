@@ -1,25 +1,25 @@
 # GMC Robotics Club
 
-The robotics club at Greer Middle College Charter High School in Taylors, SC. This site is the season hub for current students and families: the next event, what to prepare, team status and the schedule. Flat orange, mint and black, with Bebas Neue headings and EB Garamond body text. No runtime dependencies and no student data on a server; the prep checklist saves ticks only in each visitor's own browser.
+The robotics club at Greer Middle College Charter High School in Taylors, SC. This site is the season hub for current students and families: the next event, what to prepare, team status and the schedule. Mobile first: designed at phone width, then widened for tablets (768px) and desktops (1024px). One orange accent on warm neutrals, Bebas Neue for big headlines only and Atkinson Hyperlegible Next for everything people read. No runtime dependencies and no student data on a server; the prep checklist saves ticks only in each visitor's own browser.
 
 ## Pages
 
 - `index.html`: countdown to the next event, prep checklist, announcements, upcoming events, the three teams and official resources.
-- `faq.html`: searchable, category-filtered FAQ with native, keyboard-accessible dropdowns.
-- `calendar.html`: every listed event with countdowns, then the monthly calendar and year selector.
+- `faq.html`: searchable, category-filtered FAQ. Each answer is a native, keyboard-accessible dropdown; matching answers open while you search.
+- `calendar.html`: every listed event with countdowns (finished events fold away), a year switch, then the monthly calendar.
 - `config.js`: **edit this file to update club information**. FAQs, teams, goals, announcements, meetings, the prep checklist, resources and event statuses live here.
 
 ## Updating the site
 
 - **Meetings:** add entries to `meetings`, such as `{ when: 'Tuesdays, 3:30–5:00', where: 'Room 101' }`. They appear under "Right now"; nothing shows while the list is empty.
 - **Announcements:** add `expires: '2026-11-07'` and the announcement disappears after that date.
-- **Team photos:** put the file in `assets/` and add `photo: 'assets/robros.jpg', photoAlt: 'What the picture shows'` to the team. It replaces the drawing. Tiles are 4:5 portrait. Get school permission before using any picture of a student.
+- **Team photos:** put the file in `assets/` and add `photo: 'assets/robros.jpg', photoAlt: 'What the picture shows'` to the team. It replaces the drawing. Tiles are square on phones and 4:3 on desktops. Get school permission before using any picture of a student.
 - **Event headline:** `short` is the name in the home page headline. Keep it to about 12 characters.
-- **Picture credits:** the strip uses open-licence pictures that don't show the club. `assets/credits.json` lists their sources; keep the footer credits while they're in use.
+- **Resources:** each resource's `group` becomes a small heading on the home page, in the order groups first appear.
 
 ## Updating events
 
-Use ISO dates such as `2026-10-17`. Add `endDate` for multi-day events. Countdown values use calendar days in `America/New_York`; they do not imply a confirmed start time. Completed events show “Event ended”; multi-day events show “Event in progress” during their date range. The year selector includes events that overlap that year.
+Use ISO dates such as `2026-10-17`. Add `endDate` for multi-day events. Countdown values use calendar days in `America/New_York`; they do not imply a confirmed start time. Completed events show “Event ended”; multi-day events show “Happening now” during their date range. The year switch includes events that overlap that year.
 
 `entries` lists each registered team and its status, for example `entries: { Robros: 'confirmed', 'Hyper Focus': 'waitlisted' }`. Leave it out when no team is registered.
 
