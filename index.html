@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#FDF9F7">
-  <title>GMC Robotics Club: this season</title>
-  <meta name="description" content="Next tournament, prep checklist, team status and the season schedule for robotics students and families at Greer Middle College Charter High School.">
+  <meta name="theme-color" content="#FF6831">
+  <title>GMC Robotics: event guide for families</title>
+  <meta name="description" content="Where and when the GMC robotics teams compete this season: dates, times, addresses and parking for Robros, Wubba Duckies and Hyper Focus.">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="GMC Robotics Club">
-  <meta property="og:title" content="GMC Robotics Club: this season">
-  <meta property="og:description" content="Next tournament, prep checklist, team status and the season schedule for robotics students and families at Greer Middle College Charter High School.">
+  <meta property="og:site_name" content="GMC Robotics">
+  <meta property="og:title" content="GMC Robotics: event guide for families">
+  <meta property="og:description" content="Where and when the GMC robotics teams compete this season: dates, times, addresses and parking.">
   <meta property="og:url" content="https://www.coachw.club/bots/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-page="home">
+<body>
   <svg class="symbols" aria-hidden="true" width="0" height="0">
     <symbol id="robot" viewBox="0 0 400 400">
       <path d="M60 250h280v70H60z"/><path d="M120 120h160v130H120z"/><path d="M185 60h30v60h-30z"/><path d="M170 30h60v34h-60z"/>
@@ -32,84 +32,38 @@
       <path d="M365 112l-55-22v60l55-12z" fill="#FF6831"/><circle cx="288" cy="102" r="17" fill="#FDF9F7"/>
     </symbol>
   </svg>
-  <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="wordmark" href="index.html">GMC Robotics</a>
-      <a class="button" data-classroom href="https://classroom.google.com/c/ODkyMjI2MjE1NDIw" target="_blank" rel="noopener noreferrer">Classroom <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="calendar.html">Calendar</a>
-        <a href="index.html#teams">Teams</a>
-        <a href="faq.html">FAQ</a>
-      </nav>
-    </div>
+
+  <header class="band">
+    <div class="wrap"><h1>GMC Robotics</h1></div>
   </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="band">
-        <div class="wrap">
-          <h1 id="hero-title"><span class="line" data-line-one>The next</span> <span class="line" data-line-two>event</span></h1>
-        </div>
-      </div>
-      <div class="wrap hero-body">
-        <div id="next-event" class="next" aria-live="polite"></div>
-        <section class="prep" aria-labelledby="prep-title">
-          <div class="prep-head">
-            <h2 id="prep-title" class="title">Before you go</h2>
-            <p id="prep-count" class="prep-count" aria-live="polite"></p>
-          </div>
-          <div class="progress" aria-hidden="true"><span id="prep-bar"></span></div>
-          <ul id="prep-list" class="prep-list"></ul>
-          <p class="meta">Ticks are saved on this device only.</p>
-        </section>
-      </div>
+
+  <main id="main" class="wrap">
+    <p class="intro">Event guide for families, <span data-season>2026–2027</span> season.</p>
+
+    <section class="picker" aria-labelledby="picker-title">
+      <h2 id="picker-title" class="label">Choose your student’s team</h2>
+      <div id="team-picker" class="team-picker" role="group" aria-labelledby="picker-title"></div>
     </section>
 
-    <div class="wrap split">
-      <section id="now" class="section" aria-labelledby="now-title">
-        <div class="section-head"><h2 id="now-title" class="heading">Right now</h2></div>
-        <ul id="announcements" class="updates"></ul>
-      </section>
+    <section id="next" class="next" aria-live="polite"></section>
 
-      <section id="events" class="section" aria-labelledby="events-title">
-        <div class="section-head">
-          <h2 id="events-title" class="heading">Coming up</h2>
-          <a class="more" href="calendar.html">Full calendar</a>
-        </div>
-        <div id="events-list"></div>
-        <p class="note events-note">Semi-confirmed and waitlisted spots can change. Check with the sponsor before making plans.</p>
-      </section>
-    </div>
-
-    <section id="teams" class="section" aria-labelledby="teams-title">
-      <div class="wrap">
-        <div class="section-head"><h2 id="teams-title" class="heading">The teams</h2></div>
-        <div id="teams-grid" class="team-grid"></div>
-        <p class="note events-note">Technical co-captains coordinate building, coding and testing. Operations co-captains coordinate documentation, deadlines and communication.</p>
-      </div>
+    <section id="season" class="season" aria-labelledby="season-title">
+      <h2 id="season-title" class="label">Rest of the season</h2>
+      <ol id="event-list" class="event-list"></ol>
     </section>
 
-    <section id="resources" class="section" aria-labelledby="resources-title">
-      <div class="wrap">
-        <div class="section-head"><h2 id="resources-title" class="heading">Rules and tools</h2></div>
-        <div id="resources-grid" class="resource-groups"></div>
-      </div>
-    </section>
+    <p class="fine">Dates and times come from the event hosts and can change. Tournaments run most of the day, so plan to drop off before doors open and pick up after awards.</p>
   </main>
-  <footer class="site-footer on-dark">
+
+  <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-cta">
-        <p>Official announcements, documents and final event logistics are in Google Classroom.</p>
-        <a class="button button-light" data-classroom href="https://classroom.google.com/c/ODkyMjI2MjE1NDIw" target="_blank" rel="noopener noreferrer">Open Google Classroom <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-      </div>
-      <div class="footer-meta">
-        <p>The robotics club at Greer Middle College Charter High School in Taylors, SC. <span data-season>2026–2027</span> RECF Achieve season. © <span id="copyright-year">2026</span> GMC Robotics Club.</p>
-        <nav aria-label="Footer"><a href="calendar.html">Calendar</a><a href="faq.html">FAQ</a><a href="#main">Back to top</a></nav>
-      </div>
+      <p class="footer-ask">Questions about an event?</p>
+      <a id="contact" class="button button-light" href="mailto:">Email Coach Weaver</a>
+      <p class="footer-meta"><span data-school>Greer Middle College Charter High School</span>, Taylors, SC. Updated <span id="updated">Dec 9, 2026</span>.</p>
     </div>
   </footer>
-  <noscript><p class="noscript">Turn on JavaScript to see club content. Official announcements are in <a href="https://classroom.google.com/c/ODkyMjI2MjE1NDIw">Google Classroom</a>.</p></noscript>
+
+  <noscript><p class="noscript">Turn on JavaScript to see the event schedule.</p></noscript>
   <script src="config.js"></script>
   <script src="script.js"></script>
 </body>
