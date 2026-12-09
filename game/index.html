@@ -68,11 +68,23 @@
     <section class="block" aria-labelledby="modes-h">
       <h2 id="modes-h">Three kinds of match</h2>
       <p>Students play all three at every event. Solo scores and alliance scores make two separate rankings.</p>
-      <div class="modes">
-        <a class="mode go" href="matches.html#g-solo-driving-matches"><p class="len">60<small> sec</small></p><h3>Solo driving</h3><p>One robot, driven by remote control, scores as much as it can alone.</p></a>
-        <a class="mode go" href="matches.html#g-solo-coding-matches"><p class="len">60<small> sec</small></p><h3>Solo coding</h3><p>One robot runs only on code the students wrote. Nobody touches a controller.</p></a>
-        <a class="mode go" href="matches.html#g-alliance-matches"><p class="len">2<small> min</small></p><h3>Alliance match</h3><p>Two teams against two. 15 seconds of code, then 105 seconds of driving.</p></a>
-      </div>
+      <ol class="clock">
+        <li><a href="matches.html#g-solo-driving-matches">
+          <span class="clock-head"><span class="clock-name">Solo driving</span><span class="clock-len">60 sec</span></span>
+          <span class="track" aria-hidden="true"><span class="seg drive" style="--s:60">Driving</span></span>
+          <span class="clock-note">One robot, driven by remote control, scores as much as it can alone.</span>
+        </a></li>
+        <li><a href="matches.html#g-solo-coding-matches">
+          <span class="clock-head"><span class="clock-name">Solo coding</span><span class="clock-len">60 sec</span></span>
+          <span class="track" aria-hidden="true"><span class="seg code" style="--s:60">Code only</span></span>
+          <span class="clock-note">The robot runs only on code the students wrote. Nobody touches a controller.</span>
+        </a></li>
+        <li><a href="matches.html#g-alliance-matches">
+          <span class="clock-head"><span class="clock-name">Alliance match</span><span class="clock-len">2 min</span></span>
+          <span class="track" aria-hidden="true"><span class="seg code" style="--s:15">15 s</span><span class="seg drive" style="--s:105">105 s driving</span></span>
+          <span class="clock-note">Two teams against two: 15 seconds of code, then 105 seconds of driving.</span>
+        </a></li>
+      </ol>
       <p class="video-note">Each team gets up to five solo tries per event, split between driving and coding however it likes.</p>
     </section>
 
@@ -97,14 +109,8 @@
 
     <section class="block" aria-labelledby="video-h">
       <h2 id="video-h">Watch it</h2>
-      <p>RECF has not posted an official game video for Pinnacle, so these come from other teams and coaches. They are not official. The manual wins if anything differs.</p>
+      <p>RECF has not posted an official game video for Pinnacle, so this one comes from another team. It is not official. The manual wins if anything differs.</p>
       <div class="videos">
-      <div class="video" data-video="zqmCKqz9KEw" data-title="RECF Pinnacle game manual walkthrough by VOBOTICS">
-        <button type="button" style="background-image:url('https://i.ytimg.com/vi/zqmCKqz9KEw/hqdefault.jpg')" aria-label="Play the Pinnacle rules walkthrough video by VOBOTICS (loads YouTube)">
-          <span class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
-          <span class="label">Pinnacle game manual walkthrough<small>VOBOTICS on YouTube · Unofficial</small></span>
-        </button>
-      </div>
         <div class="video" data-video="-sgJJQT-3iY" data-title="Pinnacle season opener match footage by 9MotorGang">
           <button type="button" style="background-image:url('https://i.ytimg.com/vi/-sgJJQT-3iY/hqdefault.jpg')" aria-label="Play real Pinnacle match footage by 9MotorGang (loads YouTube)">
             <span class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
@@ -118,14 +124,14 @@
     <section class="block" aria-labelledby="go-h">
       <h2 id="go-h">Every rule, by topic</h2>
       <p>The manual’s sections are regrouped by what you are trying to find out.</p>
-      <div class="cards">
-        <a class="go" href="scoring.html"><h3>Scoring</h3><p>What every piece is worth, worked examples and how teams are ranked.</p><span class="count" data-count="scoring"></span></a>
-        <a class="go" href="matches.html"><h3>Matches</h3><p>Solo driving, solo coding and alliance rules, fouls and what happens when things go wrong.</p><span class="count" data-count="matches"></span></a>
-        <a class="go" href="robot.html"><h3>Robot rules</h3><p>Size limits, legal parts, 3D printing, and who has to design and code it.</p><span class="count" data-count="robot"></span></a>
-        <a class="go" href="event.html"><h3>Event day</h3><p>Check-in, inspection, judging, alliance selection, finals and who runs what.</p><span class="count" data-count="event"></span></a>
-        <a class="go" href="glossary.html"><h3>Glossary</h3><p>Every official term, from alliance goal to visible.</p><span class="count" data-count="glossary"></span></a>
-        <a class="go" href="qa.html"><h3>Q&amp;A</h3><p>Official rulings on tricky situations, grouped by rule.</p><span class="count" data-count="qa"></span></a>
-      </div>
+      <ol class="contents">
+        <li><a href="scoring.html"><span class="toc-title">Scoring</span><span class="toc-count" data-count="scoring"></span><span class="toc-desc">What every piece is worth, worked examples and how teams are ranked.</span></a></li>
+        <li><a href="matches.html"><span class="toc-title">Matches</span><span class="toc-count" data-count="matches"></span><span class="toc-desc">Solo driving, solo coding and alliance rules, fouls and what happens when things go wrong.</span></a></li>
+        <li><a href="robot.html"><span class="toc-title">Robot rules</span><span class="toc-count" data-count="robot"></span><span class="toc-desc">Size limits, legal parts, 3D printing, and who has to design and code it.</span></a></li>
+        <li><a href="event.html"><span class="toc-title">Event day</span><span class="toc-count" data-count="event"></span><span class="toc-desc">Check-in, inspection, judging, alliance selection, finals and who runs what.</span></a></li>
+        <li><a href="glossary.html"><span class="toc-title">Glossary</span><span class="toc-count" data-count="glossary"></span><span class="toc-desc">Every official term, from alliance goal to visible.</span></a></li>
+        <li><a href="qa.html"><span class="toc-title">Q&amp;A</span><span class="toc-count" data-count="qa"></span><span class="toc-desc">Official rulings on tricky situations, grouped by rule.</span></a></li>
+      </ol>
     </section>
   </main>
 
