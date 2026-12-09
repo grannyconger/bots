@@ -3,68 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#FF6831">
-  <title>GMC Robotics: event guide for families</title>
-  <meta name="description" content="Where and when the GMC robotics teams compete this season: dates, times, addresses and parking for Robros, Wubba Duckies and Hyper Focus.">
+  <meta name="theme-color" content="#EDEFF2">
+  <title>GMC Robotics</title>
+  <meta name="description" content="Dates, times and directions for every GMC Robotics tournament this season, for the families of Robros, Wubba Duckies and Hyper Focus.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GMC Robotics">
-  <meta property="og:title" content="GMC Robotics: event guide for families">
-  <meta property="og:description" content="Where and when the GMC robotics teams compete this season: dates, times, addresses and parking.">
+  <meta property="og:title" content="GMC Robotics: What up, Bots?">
+  <meta property="og:description" content="Dates, times and directions for every GMC Robotics tournament this season.">
   <meta property="og:url" content="https://www.coachw.club/bots/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <svg class="symbols" aria-hidden="true" width="0" height="0">
-    <symbol id="robot" viewBox="0 0 400 400">
-      <path d="M60 250h280v70H60z"/><path d="M120 120h160v130H120z"/><path d="M185 60h30v60h-30z"/><path d="M170 30h60v34h-60z"/>
-      <circle cx="105" cy="325" r="48"/><circle cx="295" cy="325" r="48"/><circle cx="105" cy="325" r="18" fill="#FDF9F7"/><circle cx="295" cy="325" r="18" fill="#FDF9F7"/>
-      <circle cx="165" cy="175" r="20" fill="#FDF9F7"/><circle cx="235" cy="175" r="20" fill="#FDF9F7"/><path d="M280 150h80v28h-80z"/><path d="M340 110h28v96h-28z"/>
-    </symbol>
-    <symbol id="focus" viewBox="0 0 400 400">
-      <circle cx="200" cy="200" r="170"/><circle cx="200" cy="200" r="118" fill="#FDF9F7"/><circle cx="200" cy="200" r="72"/><circle cx="200" cy="200" r="30" fill="#FF6831"/>
-    </symbol>
-    <symbol id="duck" viewBox="0 0 400 400">
-      <path d="M50 235c0-26 22-44 48-40 30 5 47 30 92 30 26 0 40-10 51-23-29-16-47-44-47-77 0-49 40-85 88-85s88 37 88 86c0 28-12 50-30 67 20 18 30 42 30 70 0 66-62 107-160 107C105 370 50 318 50 235Z"/>
-      <path d="M365 112l-55-22v60l55-12z" fill="#FF6831"/><circle cx="288" cy="102" r="17" fill="#FDF9F7"/>
-    </symbol>
-  </svg>
-
-  <header class="band">
-    <div class="wrap"><h1>GMC Robotics</h1></div>
+  <header class="wrap top">
+    <a class="wordmark" href="./">GMC Robotics</a>
+    <a id="contact-top" class="top-link" href="mailto:">Contact</a>
   </header>
 
-  <main id="main" class="wrap">
-    <p class="intro">Event guide for families, <span data-season>2026–2027</span> season.</p>
-
-    <section class="picker" aria-labelledby="picker-title">
-      <h2 id="picker-title" class="label">Choose your student’s team</h2>
-      <div id="team-picker" class="team-picker" role="group" aria-labelledby="picker-title"></div>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <h1 id="hero-title">What up, <span class="mark">Bots?</span></h1>
+        <p class="sub">Dates, times and directions for every tournament this season.</p>
+      </div>
+      <svg id="field" class="field" viewBox="0 180 1440 470" preserveAspectRatio="xMidYMax slice" role="img" aria-label="An Override competition field with goals, pins, cups and loaders"></svg>
     </section>
 
-    <section id="next" class="next" aria-live="polite"></section>
+    <div class="wrap">
+      <section class="picker" aria-labelledby="picker-title">
+        <h2 id="picker-title" class="picker-title">Choose your student’s team</h2>
+        <div id="plates" class="plates" role="group" aria-labelledby="picker-title"></div>
+      </section>
 
-    <section id="season" class="season" aria-labelledby="season-title">
-      <h2 id="season-title" class="label">Rest of the season</h2>
-      <ol id="event-list" class="event-list"></ol>
-    </section>
-
-    <p class="fine">Dates and times come from the event hosts and can change. Tournaments run most of the day, so plan to drop off before doors open and pick up after awards.</p>
+      <div class="below">
+        <section id="next" aria-live="polite" aria-label="Next event"></section>
+        <section id="season" class="season" aria-labelledby="season-title">
+          <h2 id="season-title" class="season-title">Rest of the season</h2>
+          <ul id="event-list" class="event-list"></ul>
+        </section>
+      </div>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <p class="footer-ask">Questions about an event?</p>
-      <a id="contact" class="button button-light" href="mailto:">Email Coach Weaver</a>
-      <p class="footer-meta"><span data-school>Greer Middle College Charter High School</span>, Taylors, SC. Updated <span id="updated">Dec 9, 2026</span>.</p>
-    </div>
+  <footer class="wrap footer">
+    <p>Questions about an event?</p>
+    <a id="contact" href="mailto:">Email Coach Weaver</a>
+    <p class="small"><span data-school>Greer Middle College Charter High School</span>, Taylors, SC</p>
   </footer>
 
-  <noscript><p class="noscript">Turn on JavaScript to see the event schedule.</p></noscript>
+  <noscript><p class="wrap">Turn on JavaScript to see the event schedule.</p></noscript>
   <script src="config.js"></script>
+  <script src="field.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -1,6 +1,8 @@
 # GMC Robotics: event guide for families
 
-One page for parents of the GMC robotics teams at Greer Middle College Charter High School in Taylors, SC. Parents pick their student's team (Robros, Wubba Duckies or Hyper Focus) and see the next event, the rest of the season, times, address, parking, directions and an "Add to calendar" button.
+One page for parents of the GMC robotics teams at Greer Middle College Charter High School in Taylors, SC. Parents pick their student's team by its number plate (95059S Robros, 95059D Wubba Duckies, 95059W Hyper Focus) and see the next event, the rest of the season, arrive and pickup times, address, directions and an "Add to calendar" button.
+
+The hero is an Override field drawn in SVG (`field.js`), laid out from the manual's Field Element Locations sheet, with a slow drift and scroll parallax that switch off for reduced motion. Colors: the field's tile grey, white, and field red for the one action.
 
 Live at https://www.coachw.club/bots/. A link like `coachw.club/bots/#robros` opens straight to that team. The page also remembers the last team picked on each device.
 
@@ -9,14 +11,14 @@ Live at https://www.coachw.club/bots/. A link like `coachw.club/bots/#robros` op
 Everything lives in `config.js`. Change it, push to `main`, and the site updates in a minute or two.
 
 - **Add an event:** copy an existing entry in `events` and change it. Use ISO dates like `2027-01-16`, and add `endDate` for multi-day events.
-- **Which teams go:** `teams: { S: 'registered', W: 'waitlist' }`. Codes are D (Wubba Duckies), S (Robros) and W (Hyper Focus). The status can be `registered`, `waitlist` or `deciding`. Leave a team out if it isn't going.
-- **Times:** `schedule` is what families read. `day: { start, end }` sets the calendar entry in 24-hour time. Leave `day` out for multi-day events and they are added as all-day events.
-- **Team notes:** `notes: { W: 'text' }` shows a highlighted note on that event for that team only.
-- Events drop off the page the day after they end. Update `updated` when you change things.
+- **Which teams go:** `teams: ['S', 'W']`. Codes are D (Wubba Duckies), S (Robros) and W (Hyper Focus). Every listed team shows the same way. Registration status is never shown.
+- **Times:** `arrive` and `pickup` are what parents read. `day: { start, end }` sets the calendar entry in 24-hour time. Leave `day` out for multi-day events and they are saved as all-day events.
+- **Food note:** `food` shows on the next event card.
+- Events drop off the page the day after they end.
 
 ## Keep off this site
 
-It is public. No fees, invoices, payment details, student names, phone numbers or host contact emails.
+It is public. Only what a parent needs to get a student to an event. No fees, invoices, registration or waitlist status, student names, phone numbers or host contact emails.
 
 ## Local preview
 
