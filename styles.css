@@ -29,19 +29,17 @@ a { color: inherit; }
 .top-nav { display: flex; gap: 20px; }
 .top-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; }
 
-/* Hero */
-.hero { text-align: center; padding-top: 32px; }
-.hero h1 { font-size: clamp(48px, 13vw, 112px); line-height: 1; letter-spacing: -0.045em; font-weight: 800; text-wrap: balance; }
-.mark { color: var(--red); }
-.sub { max-width: 28ch; margin: 16px auto 0; color: var(--ink-2); font-size: 19px; line-height: 1.45; text-wrap: balance; }
-.field { display: block; width: 100%; height: clamp(300px, 46vw, 640px); margin-top: 8px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
+/* Hero: the team picker, standing on a Pinnacle field */
+.hero { position: relative; text-align: center; padding-top: 20px; }
+.hero .picker { position: relative; z-index: 1; }
+.sub { margin-top: 6px; color: var(--ink-2); font-size: 16px; line-height: 1.45; text-wrap: balance; }
+.field { display: block; width: 100%; height: clamp(170px, 24vw, 300px); margin-top: 8px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 78%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 78%, transparent); }
 .field .layer { will-change: transform; }
 
 /* Team plates */
-.picker { padding-top: 16px; }
-.picker-title { font-size: 15px; font-weight: 600; color: var(--ink-2); text-align: center; }
-.plates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+.picker-title { font-size: clamp(28px, 7.5vw, 52px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 800; text-wrap: balance; }
+.plates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
 .plate-btn { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 0; border: 0; background: none; text-align: center; }
 .plate { position: relative; display: grid; place-items: center; height: 60px; border-radius: 10px; background: var(--card);
   font-weight: 800; font-size: clamp(16px, 4.8vw, 34px); letter-spacing: 0.02em; font-variant-numeric: tabular-nums;
@@ -55,9 +53,9 @@ a { color: inherit; }
 }
 
 /* Next event card */
-#next { margin-top: 32px; }
+#next { position: relative; margin-top: -48px; }
 .card { background: var(--card); border-radius: 22px; padding: 24px; box-shadow: 0 0 0 1px var(--line), 0 2px 4px rgb(0 0 0 / .03), 0 18px 36px -16px rgb(0 0 0 / .14); }
-.when { font-size: 15px; font-weight: 700; color: var(--red-ink); }
+.when { font-size: 15px; font-weight: 700; color: var(--ink-2); }
 .card h2 { margin-top: 6px; font-size: 28px; line-height: 1.15; letter-spacing: -0.025em; font-weight: 800; text-wrap: balance; }
 .card .date { margin-top: 4px; color: var(--ink-2); }
 .times { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 20px; }
@@ -65,6 +63,8 @@ a { color: inherit; }
 .time span { display: block; font-size: 13px; font-weight: 600; color: var(--ink-2); }
 .time b { display: block; margin-top: 2px; font-size: 22px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .address { margin-top: 18px; }
+.card > .parking { margin-top: 4px; font-size: 15px; color: var(--ink-2); }
+.saved { margin-top: 10px; font-size: 15px; font-weight: 600; color: var(--ink); }
 .address b { font-weight: 700; }
 .note { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-2); }
 .note b { color: var(--ink); }
@@ -88,7 +88,7 @@ a { color: inherit; }
 .event-list summary::after { content: ''; width: 8px; height: 8px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(45deg); transition: transform .2s var(--ease); }
 .event-list details[open] summary::after { transform: rotate(-135deg); }
 .cal { text-align: center; line-height: 1.1; }
-.cal small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--red-ink); }
+.cal small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
 .cal b { font-size: 24px; letter-spacing: -0.02em; }
 .ev-name { display: block; font-weight: 700; line-height: 1.35; }
 .ev-meta { display: block; font-size: 15px; color: var(--ink-2); }
@@ -109,8 +109,8 @@ a { color: inherit; }
 
 @media (min-width: 48rem) {
   .wrap { padding-inline: 40px; }
-  .hero { padding-top: 56px; }
-  .sub { font-size: 22px; }
+  .hero { padding-top: 40px; }
+  .sub { font-size: 19px; }
   .plates { max-width: 720px; margin-inline: auto; gap: 16px; }
   .plate { height: 88px; }
   .card { padding: 36px; }

@@ -1,6 +1,11 @@
 'use strict';
-/* The hero: an Override field drawn in SVG, laid out like the real field
-   (VEX V5 Override manual, Appendix A, Field Element Locations).
+/* The hero: a Pinnacle field drawn in SVG, laid out from the RECF Achieve Pinnacle
+   manual's zone and goal definitions (section 1.5 and the game-specific definitions).
+   12 x 12 ft. Red zone: the left 4 ft strip, two red goals. Blue zone: the right strip,
+   two blue goals. Middle column: neutral zone 1 (far, head referee side), the center zone
+   with the tall center goal, and neutral zone 2 (near, audience side), each 4 x 4 ft.
+   Rollers sit on the walls, loaders beside the driver boxes. Loose pins and cups are
+   placed for the picture only, not at their official starting spots.
    Units are feet from the field centre: x to the right, z away from the audience. */
 (() => {
   const svg = document.getElementById('field');
@@ -51,8 +56,9 @@
     out.push(`<ellipse cx="${cx}" cy="${y(0)}" rx="${w(33)}" ry="${w(7)}" fill="#14171B"/>`);
     return y(0);
   }
-  function goal([cx, base], s, tall, trim) {
-    const H = tall ? 223 : 83, y = v => base - v * s, w = v => v * s;
+  // Heights from the manual: alliance goal about 3.25 in, neutral 5.77 in, center 8.77 in.
+  function goal([cx, base], s, kind, trim) {
+    const H = { alliance: 83, neutral: 147, center: 223 }[kind], tall = kind === 'center', y = v => base - v * s, w = v => v * s;
     shadow(cx, base, w(155));
     frustum(cx, y(H), w(90), y(0), w(142), trim || COL.black, { noSpec: true, cap: true });
     const hex = (hx, hy, r, attr) => poly([...Array(6)].map((_, i) => [hx + r * Math.cos(Math.PI / 6 + i * Math.PI / 3), hy + r * 0.92 * Math.sin(Math.PI / 6 + i * Math.PI / 3)]), 'none', attr);
@@ -74,41 +80,47 @@
     out.push(`<rect x="${cx - w(53)}" y="${y(322)}" width="${w(106)}" height="${w(30)}" rx="${w(5)}" fill="${grad(mix(color, 0.15), mix(color, -0.2))}"/>`);
   }
 
-  // The floor: foam tiles, white tape, perimeter walls and toggles.
-  const E = 5.85, WALL = 0.96;
+  // The floor: foam tiles, white tape on the zone edges, perimeter walls and rollers.
+  const E = 6, WALL = 0.96, Z = 2;
   out = [];
   poly([P(-E, -E), P(E, -E), P(E, E), P(-E, E)], 'url(#ffloor)');
   for (let t = -E + 0.1; t < E; t += 1.95) { out.push(`<line x1="${P(t, -E)[0]}" y1="${P(t, -E)[1]}" x2="${P(t, E)[0]}" y2="${P(t, E)[1]}" stroke="rgba(20,30,50,.07)" stroke-width="1.2"/>`); out.push(`<line x1="${P(-E, t)[0]}" y1="${P(-E, t)[1]}" x2="${P(E, t)[0]}" y2="${P(E, t)[1]}" stroke="rgba(20,30,50,.07)" stroke-width="1.2"/>`); }
   const tape = (a, b) => { for (const o of [-0.09, 0.09]) { const p1 = P(a[0] + o, a[1] - o), p2 = P(b[0] + o, b[1] - o); out.push(`<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="#fff" stroke-width="${Math.max(1.5, scaleAt((a[1] + b[1]) / 2) * 0.08)}" stroke-linecap="round"/>`); } };
-  const D = 1.85;
-  [[[0, D], [D, 0]], [[D, 0], [0, -D]], [[0, -D], [-D, 0]], [[-D, 0], [0, D]]].forEach(([a, b]) => tape(a, b));
-  [[[-5.4, -5.4], [-D / 2, -D / 2]], [[5.4, -5.4], [D / 2, -D / 2]], [[-5.4, 5.4], [-D / 2, D / 2]], [[5.4, 5.4], [D / 2, D / 2]]].forEach(([a, b]) => tape(a, b));
+  // Zone edges: the red and blue zone lines run the full length; two short lines split the middle column.
+  [[[-Z, -E], [-Z, E]], [[Z, -E], [Z, E]], [[-Z, Z], [Z, Z]], [[-Z, -Z], [Z, -Z]]].forEach(([a, b]) => tape(a, b));
+  // Faint zone tints: red strip left, blue strip right.
+  poly([P(-E, -E), P(-Z, -E), P(-Z, E), P(-E, E)], 'rgba(210,32,58,.07)');
+  poly([P(Z, -E), P(E, -E), P(E, E), P(Z, E)], 'rgba(10,132,194,.07)');
   const wall = (a, b) => poly([P(a[0], a[1]), P(b[0], b[1]), P(b[0], b[1], WALL), P(a[0], a[1], WALL)], 'url(#fwall)', 'stroke="rgba(20,30,50,.08)" stroke-width="1"');
   wall([-E, E], [E, E]); wall([-E, -E], [-E, E]); wall([E, -E], [E, E]);
-  // Checker strip along the top of the far wall.
-  for (let i = 0; i < 24; i++) { const x0 = -E + i * (2 * E / 24), x1 = x0 + 2 * E / 24; if (i % 2) poly([P(x0, E, WALL), P(x1, E, WALL), P(x1, E, WALL - 0.12), P(x0, E, WALL - 0.12)], 'rgba(20,24,30,.55)'); }
-  const toggle = (a, b) => poly([P(a[0], a[1], WALL + 0.02), P(b[0], b[1], WALL + 0.02), P(b[0], b[1], WALL - 0.2), P(a[0], a[1], WALL - 0.2)], COL.yellow, 'stroke="rgba(0,0,0,.15)" stroke-width="1"');
-  toggle([-1.05, E], [1.05, E]); toggle([-E, -1.05], [-E, 1.05]); toggle([E, -1.05], [E, 1.05]);
+  // Rollers: a three-sided bar on the wall in the middle of a zone, showing red, blue or yellow.
+  const roller = (a, b, color) => poly([P(a[0], a[1], WALL + 0.02), P(b[0], b[1], WALL + 0.02), P(b[0], b[1], WALL - 0.22), P(a[0], a[1], WALL - 0.22)], color, 'stroke="rgba(0,0,0,.18)" stroke-width="1"');
+  roller([-1, E], [1, E], COL.yellow); roller([-E, -1], [-E, 1], COL.red); roller([E, -1], [E, 1], COL.blue);
   const floorLayer = out.join('');
 
-  // Pieces, from the manual's locations (inches from the audience-left corner, converted to feet from centre).
-  const ft = v => (v - 70.2) / 12;
+  // Goals and loaders where the manual puts them; loose pieces only for the picture.
   const pieces = [
-    { x: ft(3.74), z: ft(128.97), draw: p => loader(p.at, p.s, COL.red) },
-    { x: ft(136.67), z: ft(128.97), draw: p => loader(p.at, p.s, COL.blue) },
-    { x: ft(46.66), z: ft(117.3), draw: p => pin([p.at[0], goal(p.at, p.s) + 4 * p.s], p.s * 0.9, COL.yellow) },
-    { x: ft(93.75), z: ft(117.3), draw: p => goal(p.at, p.s, false, COL.blue) },
-    { x: ft(23.11), z: ft(93.75), draw: p => cup([p.at[0], goal(p.at, p.s) + 6 * p.s], p.s * 0.9, true) },
-    { x: ft(117.3), z: ft(93.75), draw: p => goal(p.at, p.s, false, COL.blue) },
-    { x: 0, z: D, draw: p => pin(p.at, p.s, COL.yellow) },
-    { x: -D, z: 0, draw: p => pin(p.at, p.s, COL.yellow, COL.red) },
-    { x: D, z: 0, draw: p => pin(p.at, p.s, COL.blue, COL.yellow) },
-    { x: 0, z: 0, draw: p => { const top = goal(p.at, p.s, true); const c = cup([p.at[0], top + 6 * p.s], p.s * 0.92, true); pin([p.at[0], c + 30 * p.s], p.s * 0.8, COL.red, COL.yellow); } },
-    { x: 0, z: -D, draw: p => pin(p.at, p.s, COL.yellow) },
-    { x: ft(23.11), z: ft(46.66), draw: p => goal(p.at, p.s, false, COL.red) },
-    { x: ft(117.3), z: ft(46.66), draw: p => pin([p.at[0], goal(p.at, p.s) + 4 * p.s], p.s * 0.9, COL.yellow) },
-    { x: ft(46.66), z: ft(23.11), draw: p => goal(p.at, p.s, false, COL.red) },
-    { x: ft(93.75), z: ft(23.11), draw: p => cup([p.at[0], goal(p.at, p.s) + 6 * p.s], p.s * 0.9, true) }
+    // Loaders: four, on the side walls beside the driver boxes (red left, blue right). The far two show.
+    { x: -E + 0.15, z: E - 0.8, draw: p => loader(p.at, p.s, COL.red) },
+    { x: E - 0.15, z: E - 0.8, draw: p => loader(p.at, p.s, COL.blue) },
+    // Neutral zone 1 (far): neutral goal with a red/yellow pin.
+    { x: 0, z: 4, draw: p => pin([p.at[0], goal(p.at, p.s, 'neutral') + 4 * p.s], p.s * 0.9, COL.yellow, COL.red) },
+    // Alliance goals: two red in the red zone, two blue in the blue zone.
+    { x: -4, z: Z, draw: p => cup([p.at[0], goal(p.at, p.s, 'alliance', COL.red) + 6 * p.s], p.s * 0.9, true) },
+    { x: 4, z: Z, draw: p => pin([p.at[0], goal(p.at, p.s, 'alliance', COL.blue) + 4 * p.s], p.s * 0.9, COL.blue, COL.yellow) },
+    { x: -4, z: -Z, draw: p => pin([p.at[0], goal(p.at, p.s, 'alliance', COL.red) + 4 * p.s], p.s * 0.9, COL.red, COL.yellow) },
+    { x: 4, z: -Z, draw: p => goal(p.at, p.s, 'alliance', COL.blue) },
+    // Center zone: the tall center goal with a stack.
+    { x: 0, z: 0, draw: p => { const top = goal(p.at, p.s, 'center'); const c = cup([p.at[0], top + 6 * p.s], p.s * 0.92, true); pin([p.at[0], c + 30 * p.s], p.s * 0.8, COL.red, COL.yellow); } },
+    // Neutral zone 2 (near): neutral goal.
+    { x: 0, z: -4, draw: p => cup([p.at[0], goal(p.at, p.s, 'neutral') + 6 * p.s], p.s * 0.9, true) },
+    // Loose pins and cups.
+    { x: -1.2, z: 1.1, draw: p => pin(p.at, p.s, COL.yellow) },
+    { x: 1.3, z: -1, draw: p => pin(p.at, p.s, COL.blue, COL.yellow) },
+    { x: -2.9, z: 3.6, draw: p => cup(p.at, p.s) },
+    { x: 3, z: 4.2, draw: p => pin(p.at, p.s, COL.yellow) },
+    { x: -3, z: -3.6, draw: p => pin(p.at, p.s, COL.red, COL.yellow) },
+    { x: 2.8, z: -1.2, draw: p => cup(p.at, p.s) }
   ];
 
   // Three depth layers move at different speeds.

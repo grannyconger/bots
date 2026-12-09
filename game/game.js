@@ -43,8 +43,8 @@
     const card = el('article', 'rule');
     card.id = `r-${(r.key || r.id).replace(/\./g, '-')}`;
     const head = el('div', 'rule-head');
-    const num = el('a', 'rule-num', r.id); num.href = official(r); num.target = '_blank'; num.rel = 'noopener noreferrer';
-    num.setAttribute('aria-label', `Rule ${r.id}, official wording (opens the RECF manual)`);
+    const num = el('span', 'rule-num', r.id);
+    num.setAttribute('aria-label', `Rule ${r.id}`);
     head.append(num, el('h3', '', r.title));
     card.append(head, el('p', 'rule-text', r.text));
     if (r.nums) { const ul = el('ul', 'nums'); r.nums.forEach(n => ul.append(el('li', '', n))); card.append(ul); }
@@ -138,6 +138,15 @@
   const changes = $('#changes');
   if (changes) G.changes.forEach(([v, date, what]) => { const li = el('li'); li.append(el('b', '', `v${v}`), el('span', 'meta', ` ${date}`), el('p', '', what)); changes.append(li); });
 
+  // ---------- Keep the current section visible in the scrolling nav ----------
+  const nav = $('.sections');
+  if (nav) {
+    const cur = nav.querySelector('[aria-current=page]');
+    if (cur && cur.offsetLeft + cur.offsetWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - 20;
+    const edge = () => nav.classList.toggle('more', nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4);
+    nav.addEventListener('scroll', edge, { passive: true }); window.addEventListener('resize', edge); edge();
+  }
+
   // ---------- Section counts on the overview ----------
   document.querySelectorAll('[data-count]').forEach(n => {
     const p = n.dataset.count;
@@ -174,7 +183,15 @@
     const draw = () => {
       list.replaceChildren();
       const q = input.value.trim();
-      if (!q) { list.append(el('li', 'hint', 'Try “parking”, “carry”, “3D print”, “red card” or a rule number like 5.3.4.')); return; }
+      if (!q) {
+        const li = el('li', 'suggest'); li.append(el('p', 'hint', 'Try one of these'));
+        ['parking', 'carry', '3D print', 'red card', 'robot size', '5.3.4'].forEach(t => {
+          const b = el('button', 'chip-btn', t); b.type = 'button';
+          b.addEventListener('click', () => { input.value = t; draw(); input.focus(); });
+          li.append(b);
+        });
+        list.append(li); return;
+      }
       const hits = search(q);
       if (!hits.length) { list.append(el('li', 'hint', `Nothing matches “${q}”. Try a simpler word, or browse the sections.`)); return; }
       hits.forEach(h => {

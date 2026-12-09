@@ -23,7 +23,7 @@ window.PINNACLE = {
   },
 
   /* Rules. id = the manual's number. group = the heading it sits under on its page.
-     anchor overrides the official link when the manual uses a different id. */
+     anchor replaces the official link when the manual uses a different id. */
   rules: [
     // ---------- Event day: the program ----------
     { id: '1.1', page: 'event', group: 'The program', title: 'What RECF Achieve is', anchor: 'section-achieve-sec-1.1',

@@ -2,7 +2,7 @@
 
 One page for parents of the GMC robotics teams at Greer Middle College Charter High School in Taylors, SC. Parents pick their student's team by its number plate (95059S Robros, 95059D Wubba Duckies, 95059W Hyper Focus) and see the next event, the rest of the season, arrive and pickup times, address, directions and an "Add to calendar" button.
 
-The hero is an Override field drawn in SVG (`field.js`), laid out from the manual's Field Element Locations sheet, with a slow drift and scroll parallax that switch off for reduced motion. Colors: the field's tile grey, white, and field red for the one action.
+The page opens on the team picker, standing on a Pinnacle field drawn in SVG (`field.js`). The zones, goals, rollers and loaders follow the Pinnacle manual's definitions; the loose pins and cups are placed for the picture only. A slow drift and scroll parallax switch off for reduced motion. Colors: the field's tile grey, white, and field red for the one action.
 
 Live at https://www.coachw.club/bots/. A link like `coachw.club/bots/#robros` opens straight to that team. The page also remembers the last team picked on each device.
 

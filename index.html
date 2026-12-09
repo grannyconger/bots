@@ -22,24 +22,20 @@
     <a class="wordmark" href="./">GMC Robotics</a>
     <nav class="top-nav" aria-label="Site">
       <a class="top-link" href="game/">Game guide</a>
-      <a id="contact-top" class="top-link" href="mailto:">Contact</a>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap">
-        <h1 id="hero-title">What up, <span class="mark">Bots?</span></h1>
-        <p class="sub">Dates, times and directions for every tournament this season.</p>
+    <section class="hero" aria-labelledby="picker-title">
+      <div class="wrap picker">
+        <h1 id="picker-title" class="picker-title">Choose your student’s team</h1>
+        <p class="sub">for dates, times and directions to every tournament</p>
+        <div id="plates" class="plates" role="group" aria-labelledby="picker-title"></div>
       </div>
-      <svg id="field" class="field" viewBox="0 180 1440 470" preserveAspectRatio="xMidYMax slice" role="img" aria-label="An Override competition field with goals, pins, cups and loaders"></svg>
+      <svg id="field" class="field" viewBox="0 180 1440 470" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
     </section>
 
     <div class="wrap">
-      <section class="picker" aria-labelledby="picker-title">
-        <h2 id="picker-title" class="picker-title">Choose your student’s team</h2>
-        <div id="plates" class="plates" role="group" aria-labelledby="picker-title"></div>
-      </section>
 
       <div class="below">
         <section id="next" aria-live="polite" aria-label="Next event"></section>

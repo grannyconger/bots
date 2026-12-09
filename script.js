@@ -23,14 +23,14 @@
 
   const mail = `mailto:${d.contact.email}?subject=${encodeURIComponent('Robotics event question')}`;
   $('#contact').href = mail; $('#contact').textContent = `Email ${d.contact.name}`;
-  $('#contact-top').href = mail;
   document.querySelectorAll('[data-school]').forEach(n => { n.textContent = d.school; });
 
-  // Team: a link like #robros wins, then this device's last pick, then the first team.
+  // Team: a link like #robros wins, then this device's last pick. A first visit picks nothing,
+  // because a wrong guess would show a family another team's events.
   const KEY = 'gmc-bots-team';
   const byId = id => d.teams.find(t => t.id === id);
   const stored = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
-  let team = byId(location.hash.slice(1)) || byId(stored()) || d.teams[0];
+  let team = byId(location.hash.slice(1)) || byId(stored()) || null;
 
   // Add to calendar (.ics), times converted to UTC.
   const pad = n => String(n).padStart(2, '0');
@@ -63,10 +63,16 @@
     [['Arrive by', e.arrive], ['Pick up about', e.pickup]].forEach(([k, v]) => { const t = el('div', 'time'); t.append(el('span', '', k), el('b', '', v)); box.append(t); });
     return box;
   }
+  // After the download, say what happened and what to do next.
+  function saved(after, text) {
+    let p = after.nextElementSibling;
+    if (!p || !p.classList.contains('saved')) { p = el('p', 'saved'); p.setAttribute('role', 'status'); after.after(p); }
+    p.textContent = text;
+  }
   function actions(e) {
     const box = el('div', 'actions');
     const add = el('button', 'btn primary', 'Add to calendar'); add.type = 'button';
-    add.addEventListener('click', () => ics([e], `${slug(e.name)}.ics`));
+    add.addEventListener('click', () => { ics([e], `${slug(e.name)}.ics`); saved(box, `Calendar file saved for ${fmt(e.date, { month: 'long', day: 'numeric' })}. If your calendar didn’t open, open the downloaded file to add it.`); });
     const dir = el('a', 'btn quiet', 'Directions'); dir.href = maps(e.address); dir.target = '_blank'; dir.rel = 'noopener noreferrer';
     box.append(add, dir);
     return box;
@@ -85,9 +91,16 @@
   }
 
   function render() {
-    const list = upcoming().filter(e => e.teams.includes(team.code));
     const next = $('#next'), rest = $('#event-list');
     next.replaceChildren(); rest.replaceChildren();
+    rest.parentElement.querySelectorAll('.cal-all, .saved').forEach(n => n.remove());
+    if (!team) {
+      $('#season').hidden = true;
+      const c = el('article', 'card empty');
+      c.append(el('h2', '', 'Your team’s next tournament shows here'), el('p', '', 'Tap a team number above. This device remembers your pick.'));
+      next.append(c); return;
+    }
+    const list = upcoming().filter(e => e.teams.includes(team.code));
     $('#season').hidden = list.length < 2;
     if (!list.length) {
       const c = el('article', 'card empty');
@@ -96,8 +109,9 @@
       next.append(c); return;
     }
     const e = list[0], c = el('article', 'card');
-    c.append(el('p', 'when', whenText(e)), el('h2', '', e.name), el('p', 'date', `${dateText(e)} · ${e.venue}`), times(e));
+    c.append(el('p', 'when', `${team.name} · ${whenText(e)}`), el('h2', '', e.name), el('p', 'date', `${dateText(e)} · ${e.venue}`), times(e));
     const addr = el('p', 'address'); addr.append(el('b', '', street(e.address)), document.createTextNode(`, ${city(e.address)}`)); c.append(addr);
+    if (e.parking) c.append(el('p', 'parking', e.parking));
     c.append(actions(e));
     const food = el('p', 'note'); food.append(el('b', '', 'Food. '), document.createTextNode(d.food)); c.append(food);
     next.append(c);
@@ -112,9 +126,8 @@
       det.append(sum, body); li.append(det); rest.append(li);
     });
     const all = el('button', 'cal-all', `Add all ${team.name} events to your calendar`); all.type = 'button';
-    all.addEventListener('click', () => ics(list, `${team.id}-events.ics`));
+    all.addEventListener('click', () => { ics(list, `${team.id}-events.ics`); saved(all, `Calendar file saved with all ${list.length} ${team.name} events. If your calendar didn’t open, open the downloaded file to add them.`); });
     rest.after(all);
-    const prev = rest.parentElement.querySelectorAll('.cal-all'); if (prev.length > 1) prev[0].remove();
   }
 
   function choose(t, fromLink) {
