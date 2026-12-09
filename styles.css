@@ -26,6 +26,7 @@ a { color: inherit; }
 /* Top bar */
 .top { display: flex; align-items: center; justify-content: space-between; height: 56px; }
 .wordmark { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; text-decoration: none; }
+.top-nav { display: flex; gap: 20px; }
 .top-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; }
 
 /* Hero */
