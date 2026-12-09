@@ -13,6 +13,7 @@ Everything lives in `config.js`. Change it, push to `main`, and the site updates
 - **Add an event:** copy an existing entry in `events` and change it. Use ISO dates like `2027-01-16`, and add `endDate` for multi-day events.
 - **Which teams go:** `teams: ['S', 'W']`. Codes are D (Wubba Duckies), S (Robros) and W (Hyper Focus). Every listed team shows the same way. Registration status is never shown.
 - **Times:** `arrive` and `pickup` are what parents read. `day: { start, end }` sets the calendar entry in 24-hour time. Leave `day` out for multi-day events and they are saved as all-day events.
+- **Full schedule:** `schedule` is the host's agenda from the event's RECFevents.org page, as `[time, what happens]` rows. For multi-day events, start each day with `['day', 'Thu, Feb 18']`. Leave it out and the row doesn't show.
 - **Food note:** `food` shows on the next event card.
 - Events drop off the page the day after they end.
 

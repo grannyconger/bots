@@ -64,6 +64,15 @@ a { color: inherit; }
 .time b { display: block; margin-top: 2px; font-size: 22px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .address { margin-top: 18px; }
 .card > .parking { margin-top: 4px; font-size: 15px; color: var(--ink-2); }
+.sched { margin-top: 14px; }
+.sched summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; white-space: nowrap; font-size: 15px; font-weight: 700; cursor: pointer; list-style: none; }
+.sched summary::-webkit-details-marker { display: none; }
+.sched summary::after { content: ''; width: 7px; height: 7px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: translateY(-2px) rotate(45deg); transition: transform .2s var(--ease); }
+.sched[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.sched ol { list-style: none; margin: 4px 0 0; padding: 0; font-size: 15px; }
+.sched li { display: grid; grid-template-columns: 76px 1fr; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); }
+.sched .sched-time { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sched .sched-day { display: block; padding-top: 14px; border-top: 0; font-weight: 800; }
 .saved { margin-top: 10px; font-size: 15px; font-weight: 600; color: var(--ink); }
 .address b { font-weight: 700; }
 .note { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-2); }
@@ -83,10 +92,10 @@ a { color: inherit; }
 .season-title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
 .event-list { margin-top: 8px; border-top: 1px solid var(--line); }
 .event-list li { border-bottom: 1px solid var(--line); }
-.event-list summary { display: grid; grid-template-columns: 48px 1fr 14px; gap: 14px; align-items: center; min-height: 64px; padding-block: 12px; cursor: pointer; list-style: none; }
-.event-list summary::-webkit-details-marker { display: none; }
-.event-list summary::after { content: ''; width: 8px; height: 8px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(45deg); transition: transform .2s var(--ease); }
-.event-list details[open] summary::after { transform: rotate(-135deg); }
+.event-list > li > details > summary { display: grid; grid-template-columns: 48px 1fr 14px; gap: 14px; align-items: center; min-height: 64px; padding-block: 12px; cursor: pointer; list-style: none; }
+.event-list > li > details > summary::-webkit-details-marker { display: none; }
+.event-list > li > details > summary::after { content: ''; width: 8px; height: 8px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(45deg); transition: transform .2s var(--ease); }
+.event-list > li > details[open] > summary::after { transform: rotate(-135deg); }
 .cal { text-align: center; line-height: 1.1; }
 .cal small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
 .cal b { font-size: 24px; letter-spacing: -0.02em; }

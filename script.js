@@ -69,6 +69,18 @@
     if (!p || !p.classList.contains('saved')) { p = el('p', 'saved'); p.setAttribute('role', 'status'); after.after(p); }
     p.textContent = text;
   }
+  // The host's agenda, folded behind one row.
+  function schedule(e) {
+    if (!e.schedule || !e.schedule.length) return null;
+    const det = el('details', 'sched'), sum = el('summary', '', 'Full schedule');
+    const ol = el('ol');
+    e.schedule.forEach(([t, what]) => {
+      if (t === 'day') { ol.append(el('li', 'sched-day', what)); return; }
+      const li = el('li'); li.append(el('span', 'sched-time', t), el('span', '', what)); ol.append(li);
+    });
+    det.append(sum, ol);
+    return det;
+  }
   function actions(e) {
     const box = el('div', 'actions');
     const add = el('button', 'btn primary', 'Add to calendar'); add.type = 'button';
@@ -112,6 +124,7 @@
     c.append(el('p', 'when', `${team.name} · ${whenText(e)}`), el('h2', '', e.name), el('p', 'date', `${dateText(e)} · ${e.venue}`), times(e));
     const addr = el('p', 'address'); addr.append(el('b', '', street(e.address)), document.createTextNode(`, ${city(e.address)}`)); c.append(addr);
     if (e.parking) c.append(el('p', 'parking', e.parking));
+    const sch = schedule(e); if (sch) c.append(sch);
     c.append(actions(e));
     const food = el('p', 'note'); food.append(el('b', '', 'Food. '), document.createTextNode(d.food)); c.append(food);
     next.append(c);
@@ -122,7 +135,9 @@
       const what = el('span'); what.append(el('span', 'ev-name', ev.name), el('span', 'ev-meta', `${fmt(ev.date, { weekday: 'short', month: 'short', day: 'numeric' })}${ev.endDate ? ' to ' + fmt(ev.endDate, { weekday: 'short', month: 'short', day: 'numeric' }) : ''} · ${city(ev.address)}`));
       sum.append(cal, what);
       const body = el('div', 'ev-body');
-      body.append(times(ev), el('p', 'parking', `${ev.venue}, ${ev.address}. ${ev.parking}`), actions(ev));
+      body.append(times(ev), el('p', 'parking', `${ev.venue}, ${ev.address}. ${ev.parking}`));
+      const sch = schedule(ev); if (sch) body.append(sch);
+      body.append(actions(ev));
       det.append(sum, body); li.append(det); rest.append(li);
     });
     const all = el('button', 'cal-all', `Add all ${team.name} events to your calendar`); all.type = 'button';
