@@ -49,7 +49,7 @@
       rows.push('BEGIN:VEVENT', `UID:${e.date}-${e.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}@coachw.club`, `DTSTAMP:${utc(today(), '12:00')}`);
       if (e.day) rows.push(`DTSTART:${utc(e.date, e.day.start)}`, `DTEND:${utc(e.date, e.day.end)}`);
       else { const after = new Date(Date.parse(`${last(e)}T00:00:00Z`) + 86400000).toISOString().slice(0, 10).replace(/-/g, ''); rows.push(`DTSTART;VALUE=DATE:${e.date.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${after}`); }
-      rows.push(`SUMMARY:${esc(`Robotics: ${e.name}`)}`, `LOCATION:${esc(`${e.venue}, ${e.address}`)}`, `DESCRIPTION:${esc(`Arrive: ${e.arrive}\nPick up: ${e.pickup}\n${e.parking}\nhttps://www.coachw.club/bots/`)}`, 'END:VEVENT');
+      rows.push(`SUMMARY:${esc(`Robotics: ${e.name}${e.qualifyOnly && !qualified(e) ? ' (only if qualified)' : ''}`)}`, `LOCATION:${esc(`${e.venue}, ${e.address}`)}`, `DESCRIPTION:${esc(`Arrive: ${e.arrive}\nPick up: ${e.pickup}\n${e.parking}\nhttps://www.coachw.club/bots/`)}`, 'END:VEVENT');
     });
     rows.push('END:VCALENDAR');
     const url = URL.createObjectURL(new Blob([rows.join('\r\n')], { type: 'text/calendar' }));
@@ -69,6 +69,15 @@
     if (!p || !p.classList.contains('saved')) { p = el('p', 'saved'); p.setAttribute('role', 'status'); after.after(p); }
     p.textContent = text;
   }
+  // Championships a team has to qualify for: say so, with this team's status.
+  const qualified = e => (e.qualified || []).includes(team.code);
+  function status(e) {
+    if (!e.qualifyOnly) return null;
+    const p = el('span', 'qual' + (qualified(e) ? ' yes' : ''));
+    p.append(el('b', '', 'Qualify only'), document.createTextNode(` · ${team.name}: ${qualified(e) ? 'Qualified' : 'Not qualified yet'}`));
+    return p;
+  }
+
   // The host's agenda, folded behind one row.
   function schedule(e) {
     if (!e.schedule || !e.schedule.length) return null;
@@ -121,7 +130,9 @@
       next.append(c); return;
     }
     const e = list[0], c = el('article', 'card');
-    c.append(el('p', 'when', `${team.name} · ${whenText(e)}`), el('h2', '', e.name), el('p', 'date', `${dateText(e)} · ${e.venue}`), times(e));
+    c.append(el('p', 'when', `${team.name} · ${whenText(e)}`), el('h2', '', e.name));
+    const st = status(e); if (st) c.append(st);
+    c.append(el('p', 'date', `${dateText(e)} · ${e.venue}`), times(e));
     const addr = el('p', 'address'); addr.append(el('b', '', street(e.address)), document.createTextNode(`, ${city(e.address)}`)); c.append(addr);
     if (e.parking) c.append(el('p', 'parking', e.parking));
     const sch = schedule(e); if (sch) c.append(sch);
@@ -133,6 +144,7 @@
       const li = el('li'), det = el('details'), sum = el('summary');
       const cal = el('span', 'cal'); cal.setAttribute('aria-hidden', 'true'); cal.append(el('small', '', fmt(ev.date, { month: 'short' })), el('b', '', fmt(ev.date, { day: 'numeric' })));
       const what = el('span'); what.append(el('span', 'ev-name', ev.name), el('span', 'ev-meta', `${fmt(ev.date, { weekday: 'short', month: 'short', day: 'numeric' })}${ev.endDate ? ' to ' + fmt(ev.endDate, { weekday: 'short', month: 'short', day: 'numeric' }) : ''} · ${city(ev.address)}`));
+      const st = status(ev); if (st) what.append(st);
       sum.append(cal, what);
       const body = el('div', 'ev-body');
       body.append(times(ev), el('p', 'parking', `${ev.venue}, ${ev.address}. ${ev.parking}`));

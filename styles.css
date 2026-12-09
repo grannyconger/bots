@@ -64,6 +64,9 @@ a { color: inherit; }
 .time b { display: block; margin-top: 2px; font-size: 22px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .address { margin-top: 18px; }
 .card > .parking { margin-top: 4px; font-size: 15px; color: var(--ink-2); }
+.qual { display: block; margin-top: 4px; font-size: 15px; color: var(--ink-2); }
+.qual b { color: var(--ink); font-weight: 700; }
+.qual.yes { color: var(--ink); }
 .sched { margin-top: 14px; }
 .sched summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; white-space: nowrap; font-size: 15px; font-weight: 700; cursor: pointer; list-style: none; }
 .sched summary::-webkit-details-marker { display: none; }

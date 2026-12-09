@@ -20,7 +20,9 @@ window.CLUB = {
      Leave day out for multi-day events: they are saved as all-day events.
      Events drop off the site the day after they end.
      schedule (optional) is the host's agenda, shown behind "Full schedule": [time, what happens].
-     For multi-day events, start each day with ['day', 'Thu, Feb 18']. */
+     For multi-day events, start each day with ['day', 'Thu, Feb 18'].
+     qualifyOnly: true marks a championship teams must qualify for. qualified lists the codes
+     of teams that have qualified, like ['S']. Each team's page shows its own status. */
   events: [
     {
       name: 'Mann Winter Qualifier', date: '2026-12-12',
@@ -99,6 +101,38 @@ window.CLUB = {
       arrive: '7:30 AM', pickup: '2:00 PM', day: { start: '07:30', end: '14:00' },
       parking: 'Park in the lot to the left of the cafeteria.',
       teams: ['D', 'W']
+    },
+    {
+      name: 'SC Achieve State Championship', date: '2027-03-05', endDate: '2027-03-06',
+      venue: 'River Bluff High School', address: '320 Corley Mill Road, Lexington, SC 29072',
+      arrive: 'Fri 4:15 PM', pickup: 'Sat 5:45 PM',
+      parking: 'Cars use entrance A and come in through door 2. Please don’t arrive before 4:15 on Friday: traffic on Corley Mill is heavy after school lets out.',
+      teams: ['D', 'S', 'W'], qualifyOnly: true, qualified: [],
+      schedule: [
+        ['day', 'Fri, Mar 5'],
+        ['4:15 PM', 'Doors open'],
+        ['4:30 PM', 'Registration and inspections'],
+        ['5:15 PM', 'Solo matches open. Judges interviews until 7:15'],
+        ['8:00 PM', 'Solo matches close'],
+        ['day', 'Sat, Mar 6'],
+        ['8:00 AM', 'Doors open'],
+        ['8:30 AM', 'Opening ceremony, senior recognition, drivers meeting'],
+        ['9:00 AM', 'Solo matches, until 9:50'],
+        ['10:00 AM', 'Qualification matches start'],
+        ['12:30 PM', 'Lunch'],
+        ['1:00 PM', 'Qualification matches resume, until 2:30'],
+        ['3:00 PM', 'Alliance selection'],
+        ['3:30 PM', 'Elimination matches, until 4:45'],
+        ['5:00 PM', 'Awards ceremony'],
+        ['5:45 PM', 'Doors close']
+      ]
+    },
+    {
+      name: 'RECF World Championship', date: '2027-04-25', endDate: '2027-04-28',
+      venue: 'St. Louis, Missouri', address: 'St. Louis, MO',
+      arrive: 'TBA', pickup: 'TBA',
+      parking: 'High school division. Overnight trip. The venue, times and travel plans come with an invitation.',
+      teams: ['D', 'S', 'W'], qualifyOnly: true, qualified: []
     }
   ]
 };
