@@ -4,6 +4,6 @@
   "private": true,
   "scripts": {
     "dev": "python3 -m http.server 4173",
-    "check": "node --check config.js && node --check field.js && node --check script.js"
+    "check": "node --check config.js && node --check field.js && node --check script.js && node --check game/rules.js && node --check game/game.js && node --check game/chat-config.js"
   }
 }
