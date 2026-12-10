@@ -4,3 +4,4 @@ node_modules/
 # Keep local planning notes out of the public source repository.
 CODEX_TASK.md
 ROBOTICS_CODEX_CONTEXT.md
+.wrangler/
