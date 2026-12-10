@@ -38,4 +38,4 @@ Each question sends the whole guide (about 20,000 tokens), so it costs about a c
 
 ## Updating the worker
 
-`relay/worker.js` is not deployed by pushing. After it changes: Workers & Pages > `gmc-rules-chat` > Edit code, select all in `worker.js`, paste the new file, click Deploy.
+`relay/worker.js` is not deployed by pushing. From a computer logged in with `npx wrangler login`, run `npx wrangler deploy` in the `relay` folder. `relay/wrangler.toml` holds the worker's name and the `ANSWERS` binding; the OpenAI key stays a Cloudflare secret. Without wrangler: Workers & Pages > `gmc-rules-chat` > Edit code, select all in `worker.js`, paste the new file, click Deploy.

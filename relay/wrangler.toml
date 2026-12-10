@@ -1,0 +1,14 @@
+# Deploy the rules chat relay from this folder: npx wrangler deploy
+# Matches the worker set up in the Cloudflare dashboard. The OpenAI key stays a
+# Cloudflare secret (AI_API_KEY) and is never in this file. keep_vars keeps any
+# text settings added in the dashboard (OPENAI_MODEL, DAILY_LIMIT, ...).
+name = "gmc-rules-chat"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+keep_vars = true
+
+# Saved answers: same question, same answer.
+[[kv_namespaces]]
+binding = "ANSWERS"
+id = "3ffbffcece994861a6ddc566ffb754b0"
