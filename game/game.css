@@ -236,7 +236,7 @@ a { color: inherit; }
 }
 
 /* Official field setup: RECF's pictures, one tap away */
-.setup { scroll-margin-top: 24px; display: grid; gap: 16px; margin: 16px 0 24px; padding: 20px; border-radius: 20px; background: var(--yellow); color: #000; box-shadow: 0 0 0 2px #000; }
+.setup { scroll-margin-top: 150px; display: grid; gap: 16px; margin: 16px 0 24px; padding: 20px; border-radius: 20px; background: var(--yellow); color: #000; box-shadow: 0 0 0 2px #000; }
 .setup h3 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
 .setup p { margin: 4px 0 0; font-size: 15px; color: #000; }
 .setup-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
