@@ -1,19 +1,21 @@
 'use strict';
-/* The hero: a Pinnacle field drawn in SVG, laid out from the RECF Achieve Pinnacle
-   manual's zone and goal definitions (section 1.5 and the game-specific definitions).
-   12 x 12 ft. Red zone: the left 4 ft strip, two red goals. Blue zone: the right strip,
-   two blue goals. Middle column: neutral zone 1 (far, head referee side), the center zone
-   with the tall center goal, and neutral zone 2 (near, audience side), each 4 x 4 ft.
-   Rollers sit on the walls, loaders beside the driver boxes. Loose pins and cups are
-   placed for the picture only, not at their official starting spots.
+/* The hero: a Pinnacle field drawn in SVG, set up the way the RECF Achieve Pinnacle manual
+   sets it up for an alliance match (field setup figures 3.0.1 and 5.2.2).
+   12 x 12 ft of 2 ft tiles. Red zone: the left 4 ft strip, two red goals. Blue zone: the right
+   strip, two blue goals. Middle column: neutral zone 1 (far), the center zone with the tall
+   center goal, and neutral zone 2 (near), each 4 x 4 ft. The tinted corners are the alliance
+   starting areas. Every cup and pin sits at its official starting spot: lying pins beside the
+   alliance goals and at the center zone corners, single cups on the tape lines, three-cup
+   stacks against the side walls, a yellow pin on the center goal. Rollers start yellow.
+   If a new manual moves anything, update `pieces` below.
    Units are feet from the field centre: x to the right, z away from the audience. */
 (() => {
   const svg = document.getElementById('field');
   if (!svg) return;
   const COL = { red: '#D2203A', blue: '#0A84C2', yellow: '#F5DC3A', black: '#1B1D21' };
 
-  // Camera: audience side, a little above the field.
-  const F = 1650, camZ = -14, camH = 5, vx = 720, hz = -136;
+  // Camera: audience side, high above the field, so the layout reads like the manual's top-down figures.
+  const F = 2000, camZ = -24, camH = 16, vx = 720, hz = -817;
   const scaleAt = z => F / (z - camZ);                 // pixels per foot at depth z
   const P = (x, z, y = 0) => [vx + x * scaleAt(z), hz + (camH - y) * scaleAt(z)];
   const mmAt = z => scaleAt(z) / 304.8;                 // pixels per millimetre at depth z
@@ -80,47 +82,84 @@
     out.push(`<rect x="${cx - w(53)}" y="${y(322)}" width="${w(106)}" height="${w(30)}" rx="${w(5)}" fill="${grad(mix(color, 0.15), mix(color, -0.2))}"/>`);
   }
 
-  // The floor: foam tiles, white tape on the zone edges, perimeter walls and rollers.
+  // A pin lying on its side, from its tip end (x1, z1) to its base end (x2, z2), in feet.
+  // Same profile as the standing pin: narrow tip, wide collar, tapering base.
+  function lyingPin(x1, z1, x2, z2, top, bottom) {
+    const R = [[0, 19], [74, 32], [74, 42], [86, 41], [86, 33], [165, 23]];
+    const at = v => { const f = v / 165, x = x1 + (x2 - x1) * f, z = z1 + (z2 - z1) * f; return { x, z, s: mmAt(z) }; };
+    const a = P(x1, z1, 0.138), b = P(x2, z2, 0.138);
+    let nx = -(b[1] - a[1]), ny = b[0] - a[0];
+    const len = Math.hypot(nx, ny) || 1; nx /= len; ny /= len;
+    if (ny > 0 || (Math.abs(ny) < 0.01 && nx > 0)) { nx = -nx; ny = -ny; } // n points up (or left) on screen
+    const edge = (v, r, k, y = 0.138) => { const p = at(v), c = P(p.x, p.z, y); return [c[0] + nx * r * p.s * k, c[1] + ny * r * p.s * k]; };
+    // Shadow on the floor under the whole pin.
+    const sh = []; R.forEach(([v, r]) => sh.push(edge(v, r, 1, 0))); [...R].reverse().forEach(([v, r]) => sh.push(edge(v, r, -1, 0)));
+    poly(sh, 'rgba(20,28,45,.22)', 'filter="url(#fsoft)"');
+    for (let i = 0; i < R.length - 1; i++) {
+      const [v0, r0] = R[i], [v1, r1] = R[i + 1];
+      if (v0 === v1) continue;
+      const color = v0 >= 86 ? bottom : top, collar = v0 === 74;
+      poly([edge(v0, r0, 1), edge(v1, r1, 1), edge(v1, r1, -1), edge(v0, r0, -1)], mix(color, collar ? -0.12 : -0.18));
+      poly([edge(v0, r0, 0.85), edge(v1, r1, 0.85), edge(v1, r1, 0.1), edge(v0, r0, 0.1)], mix(color, collar ? 0.05 : 0.12));
+      poly([edge(v0, r0, 0.62), edge(v1, r1, 0.62), edge(v1, r1, 0.42), edge(v0, r0, 0.42)], 'rgba(255,255,255,.3)');
+    }
+  }
+
+  // The floor: 2 ft foam tiles, white tape on the zone edges, perimeter walls and rollers.
+  // Laid out from the manual's field setup figures 3.0.1 and 5.2.2 (alliance match).
   const E = 6, WALL = 0.96, Z = 2;
   out = [];
   poly([P(-E, -E), P(E, -E), P(E, E), P(-E, E)], 'url(#ffloor)');
-  for (let t = -E + 0.1; t < E; t += 1.95) { out.push(`<line x1="${P(t, -E)[0]}" y1="${P(t, -E)[1]}" x2="${P(t, E)[0]}" y2="${P(t, E)[1]}" stroke="rgba(20,30,50,.07)" stroke-width="1.2"/>`); out.push(`<line x1="${P(-E, t)[0]}" y1="${P(-E, t)[1]}" x2="${P(E, t)[0]}" y2="${P(E, t)[1]}" stroke="rgba(20,30,50,.07)" stroke-width="1.2"/>`); }
+  // Alliance starting areas (figure 5.2.2): the four corners beside the loaders.
+  for (const sz of [1, -1]) {
+    poly([P(-E, 3.55 * sz), P(-4.2, 3.55 * sz), P(-4.2, E * sz), P(-E, E * sz)], 'rgba(210,32,58,.16)');
+    poly([P(4.2, 3.55 * sz), P(E, 3.55 * sz), P(E, E * sz), P(4.2, E * sz)], 'rgba(10,132,194,.16)');
+  }
+  for (const t of [-4, -2, 0, 2, 4]) { out.push(`<line x1="${P(t, -E)[0]}" y1="${P(t, -E)[1]}" x2="${P(t, E)[0]}" y2="${P(t, E)[1]}" stroke="rgba(20,30,50,.16)" stroke-width="1.2"/>`); out.push(`<line x1="${P(-E, t)[0]}" y1="${P(-E, t)[1]}" x2="${P(E, t)[0]}" y2="${P(E, t)[1]}" stroke="rgba(20,30,50,.16)" stroke-width="1.2"/>`); }
   const tape = (a, b) => { for (const o of [-0.09, 0.09]) { const p1 = P(a[0] + o, a[1] - o), p2 = P(b[0] + o, b[1] - o); out.push(`<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="#fff" stroke-width="${Math.max(1.5, scaleAt((a[1] + b[1]) / 2) * 0.08)}" stroke-linecap="round"/>`); } };
   // Zone edges: the red and blue zone lines run the full length; two short lines split the middle column.
   [[[-Z, -E], [-Z, E]], [[Z, -E], [Z, E]], [[-Z, Z], [Z, Z]], [[-Z, -Z], [Z, -Z]]].forEach(([a, b]) => tape(a, b));
-  // Faint zone tints: red strip left, blue strip right.
-  poly([P(-E, -E), P(-Z, -E), P(-Z, E), P(-E, E)], 'rgba(210,32,58,.07)');
-  poly([P(Z, -E), P(E, -E), P(E, E), P(Z, E)], 'rgba(10,132,194,.07)');
   const wall = (a, b) => poly([P(a[0], a[1]), P(b[0], b[1]), P(b[0], b[1], WALL), P(a[0], a[1], WALL)], 'url(#fwall)', 'stroke="rgba(20,30,50,.08)" stroke-width="1"');
   wall([-E, E], [E, E]); wall([-E, -E], [-E, E]); wall([E, -E], [E, E]);
-  // Rollers: a three-sided bar on the wall in the middle of a zone, showing red, blue or yellow.
-  const roller = (a, b, color) => poly([P(a[0], a[1], WALL + 0.02), P(b[0], b[1], WALL + 0.02), P(b[0], b[1], WALL - 0.22), P(a[0], a[1], WALL - 0.22)], color, 'stroke="rgba(0,0,0,.18)" stroke-width="1"');
-  roller([-1, E], [1, E], COL.yellow); roller([-E, -1], [-E, 1], COL.red); roller([E, -1], [E, 1], COL.blue);
+  // Rollers: one on each wall, centred, 2.2 ft long, starting with yellow facing the field.
+  // The thin stripe on top is the colour on the driver box side, as in figure 3.0.1.
+  const roller = (a, b, edge) => {
+    poly([P(a[0], a[1], WALL + 0.02), P(b[0], b[1], WALL + 0.02), P(b[0], b[1], WALL - 0.22), P(a[0], a[1], WALL - 0.22)], COL.yellow, 'stroke="rgba(0,0,0,.18)" stroke-width="1"');
+    poly([P(a[0], a[1], WALL + 0.02), P(b[0], b[1], WALL + 0.02), P(b[0], b[1], WALL - 0.04), P(a[0], a[1], WALL - 0.04)], edge);
+  };
+  roller([-1.1, E], [1.1, E], COL.blue); roller([-E, -1.1], [-E, 1.1], COL.red); roller([E, -1.1], [E, 1.1], COL.blue);
   const floorLayer = out.join('');
 
-  // Goals and loaders where the manual puts them; loose pieces only for the picture.
+  // Every piece at its official starting spot for an alliance match (figures 3.0.1 and 5.2.2).
+  // Field cups stand upside down; the wall cups beside the loaders stand upright.
+  const flipCup = p => { const top = p.at[1] - 165 * p.s; shadow(p.at[0], p.at[1], 74 * p.s); out.push(`<g transform="translate(0 ${(top + p.at[1]).toFixed(1)}) scale(1 -1)">`); cup(p.at, p.s, true); out.push('</g>'); };
   const pieces = [
-    // Loaders: four, on the side walls beside the driver boxes (red left, blue right). The far two show.
-    { x: -E + 0.15, z: E - 0.8, draw: p => loader(p.at, p.s, COL.red) },
-    { x: E - 0.15, z: E - 0.8, draw: p => loader(p.at, p.s, COL.blue) },
-    // Neutral zone 1 (far): neutral goal with a red/yellow pin.
-    { x: 0, z: 4, draw: p => pin([p.at[0], goal(p.at, p.s, 'neutral') + 4 * p.s], p.s * 0.9, COL.yellow, COL.red) },
-    // Alliance goals: two red in the red zone, two blue in the blue zone.
-    { x: -4, z: Z, draw: p => cup([p.at[0], goal(p.at, p.s, 'alliance', COL.red) + 6 * p.s], p.s * 0.9, true) },
-    { x: 4, z: Z, draw: p => pin([p.at[0], goal(p.at, p.s, 'alliance', COL.blue) + 4 * p.s], p.s * 0.9, COL.blue, COL.yellow) },
-    { x: -4, z: -Z, draw: p => pin([p.at[0], goal(p.at, p.s, 'alliance', COL.red) + 4 * p.s], p.s * 0.9, COL.red, COL.yellow) },
-    { x: 4, z: -Z, draw: p => goal(p.at, p.s, 'alliance', COL.blue) },
-    // Center zone: the tall center goal with a stack.
-    { x: 0, z: 0, draw: p => { const top = goal(p.at, p.s, 'center'); const c = cup([p.at[0], top + 6 * p.s], p.s * 0.92, true); pin([p.at[0], c + 30 * p.s], p.s * 0.8, COL.red, COL.yellow); } },
-    // Neutral zone 2 (near): neutral goal.
-    { x: 0, z: -4, draw: p => cup([p.at[0], goal(p.at, p.s, 'neutral') + 6 * p.s], p.s * 0.9, true) },
-    // Loose pins and cups.
-    { x: -1.2, z: 1.1, draw: p => pin(p.at, p.s, COL.yellow) },
-    { x: 1.3, z: -1, draw: p => pin(p.at, p.s, COL.blue, COL.yellow) },
-    { x: -2.9, z: 3.6, draw: p => cup(p.at, p.s) },
-    { x: 3, z: 4.2, draw: p => pin(p.at, p.s, COL.yellow) },
-    { x: -3, z: -3.6, draw: p => pin(p.at, p.s, COL.red, COL.yellow) },
-    { x: 2.8, z: -1.2, draw: p => cup(p.at, p.s) }
+    // Loaders: four, on the side walls beside the driver boxes (red left, blue right).
+    ...[5, -5].flatMap(z => [
+      { x: -E + 0.15, z, draw: p => loader(p.at, p.s, COL.red) },
+      { x: E - 0.15, z, draw: p => loader(p.at, p.s, COL.blue) }
+    ]),
+    // Goals: two red, two blue, two neutral and the tall center goal holding a yellow/yellow pin.
+    ...[[-4, Z, COL.red], [-4, -Z, COL.red], [4, Z, COL.blue], [4, -Z, COL.blue]].map(([x, z, c]) => ({ x, z, draw: p => goal(p.at, p.s, 'alliance', c) })),
+    { x: 0, z: 4, draw: p => goal(p.at, p.s, 'neutral') },
+    { x: 0, z: -4, draw: p => goal(p.at, p.s, 'neutral') },
+    { x: 0, z: 0, draw: p => pin([p.at[0], goal(p.at, p.s, 'center') + 4 * p.s], p.s * 0.9, COL.yellow) },
+    // Four single cups on the field.
+    ...[[0, Z], [0, -Z], [-4, 0], [4, 0]].map(([x, z]) => ({ x, z, draw: flipCup })),
+    // Beside each loader: three cups against the wall, the middle one holding a red/blue pin.
+    ...[[-5.84, COL.blue, COL.red], [5.84, COL.red, COL.blue]].flatMap(([x, up, low]) => [1, -1].flatMap(sz => [3.28, 3, 2.73].map((d, i) => ({
+      x, z: d * sz, draw: p => { const c = cup(p.at, p.s); if (i === 1) pin([p.at[0], c + 30 * p.s], p.s * 0.9, up, low); }
+    })))),
+    // Lying pins in the red and blue zones, two above and two below each pair of goals, tips toward the far wall.
+    ...[
+      [-4, 4.3, COL.red, COL.yellow], [-4, 3.7, COL.yellow, COL.blue], [-4, -3.7, COL.blue, COL.yellow], [-4, -4.3, COL.yellow, COL.red],
+      [4, 4.3, COL.blue, COL.yellow], [4, 3.7, COL.yellow, COL.red], [4, -3.7, COL.red, COL.yellow], [4, -4.3, COL.yellow, COL.blue]
+    ].map(([x, z, top, bottom]) => ({ x, z, draw: () => lyingPin(x, z + 0.27, x, z - 0.27, top, bottom) })),
+    // At each corner of the center zone: a coloured pin just outside, a yellow/yellow pin just inside, along the diagonal.
+    ...[[-1, 1, COL.blue], [1, 1, COL.blue], [-1, -1, COL.red], [1, -1, COL.red]].flatMap(([sx, sz, c]) => [
+      { x: 2.23 * sx, z: 2.26 * sz, draw: () => lyingPin(2.45 * sx, 2.48 * sz, 2.01 * sx, 2.04 * sz, c, COL.yellow) },
+      { x: 1.74 * sx, z: 1.78 * sz, draw: () => lyingPin(1.95 * sx, 1.98 * sz, 1.52 * sx, 1.57 * sz, COL.yellow, COL.yellow) }
+    ])
   ];
 
   // Three depth layers move at different speeds.

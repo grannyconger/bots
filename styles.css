@@ -34,7 +34,7 @@ a { color: inherit; }
 .hero { position: relative; text-align: center; padding-top: 20px; }
 .hero .picker { position: relative; z-index: 1; }
 .sub { margin-top: 6px; color: var(--ink-2); font-size: 16px; line-height: 1.45; text-wrap: balance; }
-.field { display: block; width: 100%; height: clamp(170px, 24vw, 300px); margin-top: 8px;
+.field { display: block; width: 100%; height: clamp(190px, 26vw, 360px); margin-top: 8px;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 78%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 78%, transparent); }
 .field .layer { will-change: transform; }
 
