@@ -22,6 +22,6 @@ Clear the `endpoint` in `game/chat-config.js`, or delete the worker in Cloudflar
 
 ## How it answers
 
-For every question the worker loads the whole game guide (`game/rules.js`) and the season schedule (`config.js`) from the live site and tells the model to check all of it before answering. Answers are short and need-to-know: the direct answer first, then exact numbers and exceptions, with rule and Q&A numbers. When a question depends on something unsaid, like the match type, it asks one clarifying question. To change this, edit `SYSTEM` in `worker.js`, paste the file into the Cloudflare editor again and deploy.
+For every question the worker loads the whole game guide (`game/rules.js`) and the season schedule (`config.js`) from the live site and tells the model to check all of it before answering. Answers are short and need-to-know: the direct answer first, then exact numbers and exceptions, with rule and Q&A numbers. When a question depends on something unsaid, like the match type, it asks one clarifying question. To change this, edit `relay/chat-instructions.txt` and push. The worker picks it up within 10 minutes, with no Cloudflare step. (`SYSTEM` in `worker.js` is only a fallback for when that file can't be loaded.)
 
 Each question sends the whole guide (about 20,000 tokens), so it costs about a cent with `gpt-4.1-mini`, less when OpenAI's prompt caching applies. Answers can still be wrong, which the chat window says.

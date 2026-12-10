@@ -17,6 +17,9 @@ const DEFAULT_SITE = 'https://www.coachw.club/bots/';
 const hits = new Map(); // per-visitor counts, reset when the worker restarts or the day changes
 let cache = { at: 0, text: '' };
 
+// Fallback instructions. The live ones are relay/chat-instructions.txt on the site,
+// read on every question (cached 10 minutes), so they can be changed without
+// touching Cloudflare.
 const SYSTEM = `You are the rules helper on the GMC Robotics website, for students and parents of three RECF Achieve teams (95059S Robros, 95059D Wubba Duckies, 95059W Hyper Focus). The game is "Pinnacle".
 
 Below are two files from the site:
@@ -44,8 +47,8 @@ async function material(site) {
     if (!r.ok) throw new Error(`${path} ${r.status}`);
     return r.text();
   };
-  const [guide, schedule] = await Promise.all([get('game/rules.js'), get('config.js')]);
-  cache = { at: Date.now(), text: `GAME GUIDE (game/rules.js):\n${guide}\n\nSCHEDULE (config.js):\n${schedule}` };
+  const [guide, schedule, rules] = await Promise.all([get('game/rules.js'), get('config.js'), get('relay/chat-instructions.txt').catch(() => SYSTEM)]);
+  cache = { at: Date.now(), text: `${rules.trim() || SYSTEM}\n\nGAME GUIDE (game/rules.js):\n${guide}\n\nSCHEDULE (config.js):\n${schedule}` };
   return cache.text;
 }
 
@@ -98,7 +101,7 @@ export default {
         max_tokens: 500,
         temperature: 0.1,
         messages: [
-          { role: 'system', content: `${SYSTEM}\n\n${docs}` },
+          { role: 'system', content: docs },
           ...history,
           { role: 'user', content: question }
         ]
