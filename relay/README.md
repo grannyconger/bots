@@ -10,7 +10,7 @@ The chat stays hidden until step 6 is done.
 2. **Create a Cloudflare account** at dash.cloudflare.com (free).
 3. **Create the worker.** Go to Workers & Pages > Create > Create Worker. Name it `gmc-rules-chat`, click Deploy, then Edit code.
 4. **Paste the code.** Replace everything in the editor with the contents of `relay/worker.js`, then click Deploy.
-5. **Add the key.** In the worker, open Settings > Variables and secrets > Add. Type **Secret**, name `OPENAI_API_KEY`, value your key. Save and deploy.
+5. **Add the key.** In the worker, open Settings > Variables and secrets > Add. Type **Secret**, name `AI_API_KEY`, value your key. Save and deploy.
    - Optional: add `OPENAI_MODEL` (text) to choose a different model. The default is `gpt-4.1-mini`. Check OpenAI's models page for a current low-cost model.
    - Optional: add `DAILY_LIMIT` (text), the number of questions one visitor can ask per day. The default is 40.
    - Optional: add `ALLOWED_ORIGINS` (text) if the site moves. The default is `https://www.coachw.club,https://coachw.club`.

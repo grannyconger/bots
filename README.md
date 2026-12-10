@@ -37,7 +37,7 @@ Then open `http://localhost:4173`. Run `npm run check` to check the scripts for 
 
 A plain-language guide to the RECF Achieve game Pinnacle, for students and families, at `coachw.club/bots/game/`.
 
-- **Content:** `game/rules.js` holds every rule from the manual by number, in plain words, plus the worked examples, glossary, Q&A summaries and version history. Pages render from it, so edit that one file when RECF updates the manual. Each rule number links to RECF's official wording. Never paste the manual's exact text or images, because they are RECF's copyright.
+- **Content:** `game/rules.js` holds every rule from the manual by number, in plain words, plus the worked examples, glossary, Q&A summaries and version history. Pages render from it, so edit that one file when RECF updates the manual. Each rule number links to RECF's official wording. Don't paste the manual's text. The one exception, the coach's call: RECF's field setup figures (3.0.1, 3.0.2, 5.2.2) are shown on the overview from `game/img/`, credited to RECF. Replace them when a new manual changes the field.
 - **Pages:** overview (`index.html`), `scoring`, `matches`, `robot`, `event`, `glossary`, `qa` and `manual` (the official manual embedded from RECF, with download links). Shared code is `game.js` and `game.css`.
 - **Search:** press `/` or Ctrl+K on any guide page to search rules, terms and Q&A.
 - **Videos:** on the overview page, each `data-video` holds a YouTube video ID. They are unofficial and load only after a tap.
