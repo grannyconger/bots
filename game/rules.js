@@ -11,6 +11,13 @@ window.PINNACLE = {
   pdfUrl: 'https://games.recf.org/api/v1/programs/achieve/manual/3.0/export.pdf',
   qaUrl: 'https://games.recf.org/achieve/qa',
   calculatorUrl: 'https://games.recf.org/achieve/calculator',
+  // RECF's official field setup pictures (manual section 3 and 5.2). Link to them, never copy them.
+  fieldSetup: [
+    ['Field setup, figure 3.0.1', 'https://games.recf.org/manuals/uploads/3984ab75-4f76-4394-8761-000f78d76793.png'],
+    ['Field setup, figure 3.0.2', 'https://games.recf.org/manuals/uploads/1dd6e729-7a41-43a6-97f8-b2649046e17a.png'],
+    ['Alliance match starting positions, figure 5.2.2', 'https://games.recf.org/manuals/uploads/85bcca77-d8e0-45c3-9dd1-2c441576eb06.png'],
+    ['Field setup in the manual, section 3', 'https://games.recf.org/achieve/3.0#section-achieve-sec-3']
+  ],
 
   // Pages of the guide. Each rule below names its page.
   pages: {

@@ -234,44 +234,4 @@
       box.replaceChildren(f);
     });
   });
-
-  // ---------- Ask a question (only when a relay is configured) ----------
-  const cfg = window.GAME_CHAT || {};
-  if (cfg.endpoint) {
-    const fab = el('button', 'chat-fab', 'Ask a rules question'); fab.type = 'button';
-    const panel = el('dialog', 'chat');
-    panel.innerHTML = `<div class="chat-head"><h2>Ask about Pinnacle</h2><button type="button" class="chat-close" aria-label="Close">×</button></div>
-      <p class="chat-note">Answers come from an AI reading this guide. It can be wrong, and the official manual and Q&A always win.</p>
-      <div class="chat-log" aria-live="polite"></div>
-      <form class="chat-form"><label class="sr-only" for="chat-q">Your question</label><textarea id="chat-q" rows="2" maxlength="500" placeholder="e.g. How many points is parking?" required></textarea><button class="btn primary" type="submit">Ask</button></form>`;
-    document.body.append(fab, panel);
-    const log = panel.querySelector('.chat-log'), form = panel.querySelector('form'), ta = panel.querySelector('textarea'), send = form.querySelector('button');
-    const history = [];
-    fab.addEventListener('click', () => { panel.showModal(); ta.focus(); });
-    panel.querySelector('.chat-close').addEventListener('click', () => panel.close());
-    ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      const q = ta.value.trim(); if (!q) return;
-      log.append(el('p', 'msg me', q)); ta.value = '';
-      const wait = el('p', 'msg bot pending', 'Thinking…'); log.append(wait); log.scrollTop = log.scrollHeight;
-      send.disabled = true;
-      const context = search(q, 8).map(h => ({ kind: h.kind, id: h.id, title: h.title, text: h.text }));
-      try {
-        const res = await fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, context, history: history.slice(-6), version: G.version }) });
-        if (!res.ok) throw new Error(res.status);
-        const data = await res.json();
-        wait.classList.remove('pending'); wait.textContent = data.answer || 'No answer came back. Try asking another way.';
-        history.push({ role: 'user', content: q }, { role: 'assistant', content: wait.textContent });
-        const rules = context.filter(c => c.kind === 'Rule');
-        const named = rules.filter(c => new RegExp(`\\b${c.id.replace(/\./g, '\\.')}\\b`).test(wait.textContent));
-        const refs = (named.length ? named : rules.slice(0, 1)).slice(0, 3);
-        if (refs.length) { const p = el('p', 'msg refs', 'Related: '); refs.forEach((c, i) => { const r = G.rules.find(x => x.id === c.id && x.title === c.title); if (!r) return; const a = el('a', '', `${c.id} ${c.title}`); a.href = ruleHref(r); if (i) p.append(document.createTextNode(' · ')); p.append(a); }); log.append(p); }
-      } catch {
-        wait.classList.remove('pending'); wait.classList.add('err');
-        wait.textContent = 'The question could not be sent. Check your connection and try again, or search the rules instead.';
-        ta.value = q;
-      } finally { send.disabled = false; log.scrollTop = log.scrollHeight; ta.focus(); }
-    });
-  }
 })();

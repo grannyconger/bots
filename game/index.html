@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="../chat.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -24,6 +25,7 @@
       </div>
       <nav class="sections" aria-label="Game guide sections">
         <a href="index.html" aria-current=page>Overview</a>
+        <a class="nav-setup" href="index.html#field-setup">Field setup</a>
         <a href="scoring.html">Scoring</a>
         <a href="matches.html">Matches</a>
         <a href="robot.html">Robot</a>
@@ -57,6 +59,18 @@
 
     <section class="block" aria-labelledby="field-h">
       <h2 id="field-h">The field</h2>
+      <div class="setup" id="field-setup">
+        <div class="setup-text">
+          <h3>Official field setup</h3>
+          <p>RECF's own pictures of where every pin, cup and robot starts. They open on games.recf.org.</p>
+        </div>
+        <div class="setup-links">
+          <a class="setup-btn" href="https://games.recf.org/manuals/uploads/3984ab75-4f76-4394-8761-000f78d76793.png" target="_blank" rel="noopener noreferrer">Field setup <span>Figure 3.0.1</span></a>
+          <a class="setup-btn" href="https://games.recf.org/manuals/uploads/1dd6e729-7a41-43a6-97f8-b2649046e17a.png" target="_blank" rel="noopener noreferrer">Field setup <span>Figure 3.0.2</span></a>
+          <a class="setup-btn" href="https://games.recf.org/manuals/uploads/85bcca77-d8e0-45c3-9dd1-2c441576eb06.png" target="_blank" rel="noopener noreferrer">Alliance starting positions <span>Figure 5.2.2</span></a>
+          <a class="setup-btn quiet" href="https://games.recf.org/achieve/3.0#section-achieve-sec-3" target="_blank" rel="noopener noreferrer">In the manual <span>Section 3</span></a>
+        </div>
+      </div>
       <p>A 12 by 12 foot square of foam tiles, split into five zones with seven goals, four rollers and four loaders.</p>
       <figure class="field-figure">
         <svg viewBox="-80 -44 760 696" role="img" aria-labelledby="field-t field-d"><title id="field-t">The Pinnacle field from above</title><desc id="field-d">A 12 by 12 foot field. The red zone is the left third with two red goals, the blue zone the right third with two blue goals. The middle column holds neutral zone 1 at the top, the center zone with the tall center goal, and neutral zone 2 at the bottom, each with a neutral goal. Rollers sit in the middle of each wall and loaders in the four corners beside the driver boxes.</desc><rect x="0" y="0" width="600" height="600" fill="#D9DDE2"/><path d="M100 0V600M0 100H600" stroke="#C7CCD2" stroke-width="1.5"/><path d="M200 0V600M0 200H600" stroke="#C7CCD2" stroke-width="1.5"/><path d="M300 0V600M0 300H600" stroke="#C7CCD2" stroke-width="1.5"/><path d="M400 0V600M0 400H600" stroke="#C7CCD2" stroke-width="1.5"/><path d="M500 0V600M0 500H600" stroke="#C7CCD2" stroke-width="1.5"/><rect x="0" y="0" width="200" height="600" fill="#D2203A" opacity=".10"/><rect x="400" y="0" width="200" height="600" fill="#0A84C2" opacity=".10"/><g stroke="#fff" stroke-width="5"><path d="M200 0V600M400 0V600M200 200H400M200 400H400"/></g><rect x="0" y="0" width="600" height="600" fill="none" stroke="#9AA1AA" stroke-width="8"/><g><circle cx="102.5" cy="200.0" r="21" fill="#fff" opacity=".9"/><circle cx="102.5" cy="200.0" r="15" fill="#D2203A"/><circle cx="102.5" cy="200.0" r="5.7" fill="#fff" opacity=".85"/><title>Red alliance goal</title></g><g><circle cx="497.5" cy="200.0" r="21" fill="#fff" opacity=".9"/><circle cx="497.5" cy="200.0" r="15" fill="#0A84C2"/><circle cx="497.5" cy="200.0" r="5.7" fill="#fff" opacity=".85"/><title>Blue alliance goal</title></g><g><circle cx="102.5" cy="400.0" r="21" fill="#fff" opacity=".9"/><circle cx="102.5" cy="400.0" r="15" fill="#D2203A"/><circle cx="102.5" cy="400.0" r="5.7" fill="#fff" opacity=".85"/><title>Red alliance goal</title></g><g><circle cx="497.5" cy="400.0" r="21" fill="#fff" opacity=".9"/><circle cx="497.5" cy="400.0" r="15" fill="#0A84C2"/><circle cx="497.5" cy="400.0" r="5.7" fill="#fff" opacity=".85"/><title>Blue alliance goal</title></g><g><circle cx="300.0" cy="102.5" r="23" fill="#fff" opacity=".9"/><circle cx="300.0" cy="102.5" r="17" fill="#1B1D21"/><circle cx="300.0" cy="102.5" r="6.5" fill="#fff" opacity=".85"/><title>Neutral goal</title></g><g><circle cx="300.0" cy="497.5" r="23" fill="#fff" opacity=".9"/><circle cx="300.0" cy="497.5" r="17" fill="#1B1D21"/><circle cx="300.0" cy="497.5" r="6.5" fill="#fff" opacity=".85"/><title>Neutral goal</title></g><g><circle cx="300.0" cy="300.0" r="30" fill="#fff" opacity=".9"/><circle cx="300.0" cy="300.0" r="24" fill="#1B1D21"/><circle cx="300.0" cy="300.0" r="9.1" fill="#fff" opacity=".85"/><title>Center goal</title></g><rect x="-9" y="270" width="18" height="60" rx="5" fill="#D2203A" stroke="#fff" stroke-width="2"><title>Red zone roller</title></rect><rect x="591" y="270" width="18" height="60" rx="5" fill="#0A84C2" stroke="#fff" stroke-width="2"><title>Blue zone roller</title></rect><rect x="270" y="-9" width="60" height="18" rx="5" fill="#0A84C2" stroke="#fff" stroke-width="2"><title>Neutral zone 1 roller</title></rect><rect x="270" y="591" width="60" height="18" rx="5" fill="#D2203A" stroke="#fff" stroke-width="2"><title>Neutral zone 2 roller</title></rect><rect x="-14" y="14" width="28" height="50" rx="6" fill="#F5DC3A" stroke="#1B1D21" stroke-width="2"><title>Loader</title></rect><rect x="-14" y="536" width="28" height="50" rx="6" fill="#F5DC3A" stroke="#1B1D21" stroke-width="2"><title>Loader</title></rect><rect x="586" y="14" width="28" height="50" rx="6" fill="#F5DC3A" stroke="#1B1D21" stroke-width="2"><title>Loader</title></rect><rect x="586" y="536" width="28" height="50" rx="6" fill="#F5DC3A" stroke="#1B1D21" stroke-width="2"><title>Loader</title></rect><rect x="-66" y="40" width="40" height="520" rx="10" fill="#D2203A" opacity=".9"/><rect x="626" y="40" width="40" height="520" rx="10" fill="#0A84C2" opacity=".9"/><text x="-46" y="300" fill="#fff" font-size="16" font-family="Inter, system-ui, sans-serif" font-weight="700" text-anchor="middle" transform="rotate(-90 -46 300)">RED DRIVER BOX</text><text x="646" y="300" fill="#fff" font-size="16" font-family="Inter, system-ui, sans-serif" font-weight="700" text-anchor="middle" transform="rotate(90 646 300)">BLUE DRIVER BOX</text><text x="100" y="300" font-size="15" font-family="Inter, system-ui, sans-serif" font-weight="700" text-anchor="middle" fill="#16181B" opacity=".6">RED ZONE</text><text x="500" y="300" font-size="15" font-family="Inter, system-ui, sans-serif" font-weight="700" text-anchor="middle" fill="#16181B" opacity=".6">BLUE ZONE</text><text x="300" y="44" font-size="15" font-family="Inter, system-ui, sans-serif" font-weight="700" text-anchor="middle" fill="#16181B" opacity=".6">NEUTRAL 1</text><text x="300" y="568" font-size="15" font-family="Inter, system-ui, sans-serif" font-weight="700" text-anchor="middle" fill="#16181B" opacity=".6">NEUTRAL 2</text><text x="300" y="352" font-size="15" font-family="Inter, system-ui, sans-serif" font-weight="700" text-anchor="middle" fill="#16181B" opacity=".6">CENTER</text><text x="300" y="-22" font-size="14" font-family="Inter, system-ui, sans-serif" font-weight="700" text-anchor="middle" fill="#5A6068">HEAD REFEREE SIDE</text><text x="300" y="636" font-size="14" font-family="Inter, system-ui, sans-serif" font-weight="700" text-anchor="middle" fill="#5A6068">AUDIENCE SIDE</text></svg>
@@ -155,5 +169,6 @@
   <script src="rules.js"></script>
   <script src="chat-config.js"></script>
   <script src="game.js" defer></script>
+  <script src="../chat.js" defer></script>
 </body>
 </html>
