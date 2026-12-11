@@ -26,7 +26,7 @@ window.CLUB = {
       'Tool kit: hex keys, wrenches, screwdriver',
       'Spares: screws, nuts, zip ties, a motor and cables'
     ] },
-    { group: 'Judging', items: [
+    { group: 'Judging', only: 'judging', items: [
       'Engineering notebook submitted{notebook}',
       'Interview practiced, with every student speaking'
     ] },
@@ -61,6 +61,8 @@ window.CLUB = {
      Events drop off the site the day after they end.
      schedule (optional) is the host's agenda, shown behind "Full schedule": [time, what happens].
      For multi-day events, start each day with ['day', 'Thu, Feb 18'].
+     notes (optional) are short host updates shown on the event. livestream (optional) is a link families can watch.
+     judging: false hides the Judging group in the packing checklist.
      qualifyOnly: true marks a championship teams must qualify for. qualified lists the codes
      of teams that have qualified, like ['S']. Each team's page shows its own status. */
   events: [
@@ -69,14 +71,18 @@ window.CLUB = {
       venue: 'JL Mann High School', address: '160 Fairforest Way, Greenville, SC 29607',
       arrive: '7:30 AM', pickup: '4:30 PM', day: { start: '07:30', end: '16:30' },
       parking: 'Park in the student lot or the main front lot. Enter at the main entrance.',
-      notebook: 'Fri, Dec 11, 11:59 PM',
-      teams: ['S', 'W'],
+      teams: ['S', 'W'], judging: false,
+      notes: [
+        'No judging at this event (RECFevents.com listed it by mistake).',
+        'Matches start on a 5-minute cycle and will speed up during the day. Watch the match queue, not the clock.'
+      ],
+      livestream: 'https://www.youtube.com/@mannrobotics/streams',
       schedule: [
-        ['7:30 AM', 'Doors open. Inspection and registration'],
-        ['8:15 AM', 'Driver meeting'],
-        ['8:30 AM', 'Qualification matches start. Solo matches open'],
-        ['12:30 PM', 'Lunch, until 1:00'],
-        ['3:00 PM', 'Solo matches close. Eliminations start'],
+        ['7:30 AM', 'Doors open and check-in. Inspection opens as soon as possible'],
+        ['8:30 AM', 'Solo runs, until 10:15'],
+        ['10:20 AM', 'Driver meeting'],
+        ['10:30 AM', 'Qualification matches, until 2:00'],
+        ['12:30 PM', 'Brief lunch break'],
         ['4:30 PM', 'Event closes. Awards']
       ]
     },

@@ -64,6 +64,9 @@ a { color: inherit; }
 .time span { display: block; font-size: 13px; font-weight: 600; color: var(--ink-2); }
 .time b { display: block; margin-top: 2px; font-size: 22px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .address { margin-top: 18px; }
+.ev-notes { margin: 12px 0 0; padding-left: 20px; font-size: 15px; color: var(--ink-2); }
+.ev-notes li + li { margin-top: 4px; }
+.ev-notes a { color: inherit; font-weight: 600; }
 .card > .parking { margin-top: 4px; font-size: 15px; color: var(--ink-2); }
 .qual { display: block; margin-top: 4px; font-size: 15px; color: var(--ink-2); }
 .qual b { color: var(--ink); font-weight: 700; }

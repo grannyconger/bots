@@ -90,12 +90,23 @@
     det.append(sum, ol);
     return det;
   }
+  // Host updates and the livestream link.
+  function notes(e) {
+    if (!(e.notes && e.notes.length) && !e.livestream) return null;
+    const ul = el('ul', 'ev-notes');
+    (e.notes || []).forEach(t => ul.append(el('li', '', t)));
+    if (e.livestream) {
+      const li = el('li'), a = el('a', '', 'Watch the livestream'); a.href = e.livestream; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      li.append(a, document.createTextNode(' from home.')); ul.append(li);
+    }
+    return ul;
+  }
   // Night-before packing checklist. Checks are saved on this device, per team and event.
   const packKey = e => `gmc-bots-pack:${team.id}:${e.date}:${slug(e.name)}`;
   const packed = e => { try { return new Set(JSON.parse(localStorage.getItem(packKey(e)) || '[]')); } catch { return new Set(); } };
   function packItems(e) {
     const fill = { arrive: e.arrive, pickup: e.pickup, venue: e.venue, notebook: e.notebook ? ` (due ${e.notebook})` : ' (check the deadline with the coach)' };
-    return (d.checklist || []).filter(g => g.only !== 'overnight' || e.endDate).map(g => ({
+    return (d.checklist || []).filter(g => (g.only !== 'overnight' || e.endDate) && (g.only !== 'judging' || e.judging !== false)).map(g => ({
       group: g.group,
       items: g.items.filter(t => !/\{(arrive|pickup)\}/.test(t) || !/TBA/.test(t.replace(/\{(\w+)\}/g, (_, k) => fill[k] || '')))
         .map(t => t.replace(/\{(\w+)\}/g, (_, k) => fill[k] ?? ''))
@@ -176,6 +187,7 @@
     c.append(el('p', 'date', `${dateText(e)} · ${e.venue}`), times(e));
     const addr = el('p', 'address'); addr.append(el('b', '', street(e.address)), document.createTextNode(`, ${city(e.address)}`)); c.append(addr);
     if (e.parking) c.append(el('p', 'parking', e.parking));
+    const nt = notes(e); if (nt) c.append(nt);
     const sch = schedule(e); if (sch) c.append(sch);
     c.append(actions(e));
     const food = el('p', 'note'); food.append(el('b', '', 'Food. '), document.createTextNode(d.food)); c.append(food);
@@ -189,6 +201,7 @@
       sum.append(cal, what);
       const body = el('div', 'ev-body');
       body.append(times(ev), el('p', 'parking', `${ev.venue}, ${ev.address}. ${ev.parking}`));
+      const nt = notes(ev); if (nt) body.append(nt);
       const sch = schedule(ev); if (sch) body.append(sch);
       body.append(actions(ev));
       det.append(sum, body); li.append(det); rest.append(li);
