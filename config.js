@@ -63,6 +63,9 @@ window.CLUB = {
      For multi-day events, start each day with ['day', 'Thu, Feb 18'].
      notes (optional) are short host updates shown on the event. livestream (optional) is a link families can watch.
      judging: false hides the Judging group in the packing checklist.
+     out lists team codes that dropped out, so their page says so on the day.
+     roster and matches (optional) power the event-day view: on the event's date, a team that is
+     going sees its matches, the full match list and the teams there.
      qualifyOnly: true marks a championship teams must qualify for. qualified lists the codes
      of teams that have qualified, like ['S']. Each team's page shows its own status. */
   events: [
@@ -71,7 +74,8 @@ window.CLUB = {
       venue: 'JL Mann High School', address: '160 Fairforest Way, Greenville, SC 29607',
       arrive: '7:30 AM', pickup: '4:30 PM', day: { start: '07:30', end: '16:30' },
       parking: 'Park in the student lot or the main front lot. Enter at the main entrance.',
-      teams: ['S', 'W'], judging: false,
+      teams: ['W'], judging: false,
+      out: ['S'],
       notes: [
         'No judging at this event (RECFevents.com listed it by mistake).',
         'Matches start on a 5-minute cycle and will speed up during the day. Watch the match queue, not the clock.'
@@ -83,7 +87,70 @@ window.CLUB = {
         ['10:20 AM', 'Driver meeting'],
         ['10:30 AM', 'Qualification matches, until 2:00'],
         ['12:30 PM', 'Brief lunch break'],
+        ['1:00 PM', 'Qualification matches resume, until 2:00'],
         ['4:30 PM', 'Event closes. Awards']
+      ],
+      // From the host's registered team list: number, name, organization.
+      roster: [
+        ['13940A', 'The Rapid Raptors', 'CTE Innovation Center'],
+        ['13940B', 'The Raging Raptors', 'CTE Innovation Center'],
+        ['13940C', 'The Cheese Weasels', 'CTE Innovation Center'],
+        ['3796B', 'Birds Aren’t Real', 'Mann Robotics'],
+        ['3796D', 'Dinoco', 'Mann Robotics'],
+        ['3796F', 'Pay Respects', 'Mann Robotics'],
+        ['3796H', 'Hooligans', 'Mann Robotics'],
+        ['3796K', 'Roomba', 'Mann Robotics'],
+        ['65162A', 'Déjà Vu', 'Bob Jones Academy'],
+        ['65162B', 'Cohesion', 'Bob Jones Academy'],
+        ['65162C', 'Antares', 'Bob Jones Academy'],
+        ['7447A', 'Antithesis', 'Team 7447'],
+        ['7447B', 'Blind as a Bat', 'Team 7447'],
+        ['7447C', 'Corruption', 'Team 7447'],
+        ['7447G', 'The Dysfunctional', 'Team 7447'],
+        ['7447J', 'The Blue J’s', 'Team 7447'],
+        ['79184A', 'Team Garfield', 'Greenville Senior High'],
+        ['79184C', 'EFISHency', 'Greenville Senior High'],
+        ['86400M', 'MetalHeads', 'Wade Hampton High'],
+        ['95059S', 'Robros', 'Greer Middle College'],
+        ['95059W', 'Hyper Focus', 'Greer Middle College']
+      ],
+      // The host's match list, pasted in its own column order: match, time, field, Red 1, Red 2, Blue 1, Blue 2.
+      matches: [
+        ['Q1', '10:30 AM', 1, '13940C', '7447G', '3796F', '79184C'],
+        ['Q2', '10:35 AM', 2, '3796B', '95059W', '65162B', '7447C'],
+        ['Q3', '10:40 AM', 1, '3796H', '65162A', '13940B', '7447J'],
+        ['Q4', '10:45 AM', 2, '3796K', '79184A', '7447A', '7447B'],
+        ['Q5', '10:50 AM', 1, '3796D', '65162C', '13940A', '86400M'],
+        ['Q6', '10:55 AM', 2, '3796F', '3796H', '13940C', '7447C'],
+        ['Q7', '11:00 AM', 1, '13940B', '3796B', '7447G', '79184A'],
+        ['Q8', '11:05 AM', 2, '65162C', '7447J', '65162B', '7447A'],
+        ['Q9', '11:10 AM', 1, '3796K', '65162A', '3796D', '95059W'],
+        ['Q10', '11:15 AM', 2, '13940A', '7447B', '79184C', '86400M'],
+        ['Q11', '11:20 AM', 1, '3796B', '7447J', '13940C', '65162C'],
+        ['Q12', '11:25 AM', 2, '3796D', '3796F', '13940B', '7447A'],
+        ['Q13', '11:30 AM', 1, '65162A', '79184A', '65162B', '79184C'],
+        ['Q14', '11:35 AM', 2, '7447B', '7447G', '3796H', '95059W'],
+        ['Q15', '11:40 AM', 1, '3796K', '7447C', '13940A', '86400M'],
+        ['Q16', '11:45 AM', 2, '3796D', '65162B', '13940B', '13940C'],
+        ['Q17', '11:50 AM', 1, '65162A', '7447G', '3796B', '7447A'],
+        ['Q18', '11:55 AM', 2, '3796H', '3796K', '65162C', '79184C'],
+        ['Q19', '12:00 PM', 1, '3796F', '79184A', '7447J', '86400M'],
+        ['Q20', '12:05 PM', 2, '13940A', '95059W', '7447B', '7447C'],
+        ['Q21', '12:10 PM', 1, '3796H', '65162B', '3796K', '7447G'],
+        ['Q22', '12:15 PM', 2, '65162A', '86400M', '13940C', '7447A'],
+        ['Q23', '12:20 PM', 1, '13940B', '79184C', '7447C', '7447J'],
+        ['Q24', '12:25 PM', 2, '3796F', '7447B', '3796B', '65162C'],
+        ['Q25', '1:00 PM', 1, '13940A', '79184A', '3796D', '95059W'],
+        ['Q26', '1:05 PM', 2, '7447C', '7447G', '7447A', '7447J'],
+        ['Q27', '1:10 PM', 1, '65162B', '86400M', '13940B', '7447B'],
+        ['Q28', '1:15 PM', 2, '65162C', '95059W', '3796F', '65162A'],
+        ['Q29', '1:20 PM', 1, '13940A', '3796B', '13940C', '3796H'],
+        ['Q30', '1:25 PM', 2, '3796D', '79184C', '3796K', '79184A'],
+        ['Q31', '1:30 PM', 1, '3796F', '65162B', '13940A', '7447J'],
+        ['Q32', '1:35 PM', 2, '65162C', '7447G', '7447C', '86400M'],
+        ['Q33', '1:40 PM', 1, '3796H', '79184A', '7447A', '95059W'],
+        ['Q34', '1:45 PM', 2, '13940C', '3796K', '13940B', '7447B'],
+        ['Q35', '1:50 PM', 1, '3796B', '3796D', '65162A', '79184C']
       ]
     },
     {

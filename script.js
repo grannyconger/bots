@@ -151,6 +151,124 @@
     return box;
   }
 
+  // ---- Event day: on the date of an event the team is at, the card becomes a head-to-head dashboard. ----
+  // Times are labels from the printed list only: the schedule slips, so the view never tracks the clock.
+  const shortTime = t => t.replace(/\s*(AM|PM)$/i, '');
+  const isEventDay = e => (e.matches || e.roster) && !e.endDate && dayNum(e.date) === dayNum(today());
+  const fold = (key, title, count) => {
+    const det = el('details', 'day-fold'); det.dataset.fold = key;
+    const sum = el('summary'); sum.append(document.createTextNode(title)); if (count !== undefined) sum.append(el('span', 'fold-count', String(count)));
+    det.append(sum); return det;
+  };
+  const side = s => { const b = el('span', `side ${s}`); b.append(el('i'), document.createTextNode(s === 'red' ? 'Red' : 'Blue')); return b; };
+
+  function eventDay(e, c) {
+    const roster = new Map((e.roster || []).map(([n, name, org]) => [n, { name, org }]));
+    const label = n => roster.has(n) ? `${n} ${roster.get(n).name}` : n;
+    const ours = (e.matches || []).map(([q, t, f, r1, r2, b1, b2]) => {
+      const red = [r1, r2], blue = [b1, b2];
+      if (![...red, ...blue].includes(team.number)) return null;
+      return { q, t, f, red, blue, side: red.includes(team.number) ? 'red' : 'blue' };
+    }).filter(Boolean);
+
+    c.classList.add('live');
+    const head = el('p', 'when'); head.append(el('span', 'live-dot'), document.createTextNode(`${team.name} · Today`));
+    c.append(head, el('h2', '', e.name), el('p', 'date', `${e.venue} · Pick up about ${e.pickup}`));
+    if (e.livestream) { const act = el('div', 'actions'); const a = el('a', 'btn primary', 'Watch the livestream'); a.href = e.livestream; a.target = '_blank'; a.rel = 'noopener noreferrer'; act.append(a); c.append(act); }
+
+    if (!e.matches || !e.matches.length) {
+      c.append(el('p', 'h2h-wait', 'The match list posts after check-in. It shows here when Coach Weaver adds it.'));
+    } else if (!ours.length) {
+      c.append(el('p', 'h2h-wait', `${team.number} isn’t on today’s match list.`));
+    } else {
+      // Summary strip: every match at a glance, colored by our side. Each chip jumps to its match.
+      const sec = el('section', 'h2h'); sec.setAttribute('aria-label', `${team.name} matches`);
+      const top = el('div', 'h2h-top');
+      const nRed = ours.filter(m => m.side === 'red').length;
+      top.append(el('h3', 'day-h', `Our ${ours.length} matches`), el('p', 'h2h-split', `${ours.length - nRed} Blue · ${nRed} Red`));
+      const strip = el('div', 'strip');
+      ours.forEach(m => {
+        const b = el('button', `chip ${m.side}`, m.q); b.type = 'button';
+        b.setAttribute('aria-label', `${m.q}, ${m.side === 'red' ? 'Red' : 'Blue'}, field ${m.f}`);
+        b.addEventListener('click', () => document.getElementById(`m-${m.q}`).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }));
+        strip.append(b);
+      });
+      sec.append(top, strip, el('p', 'h2h-note', 'Times are from the printed list. The schedule runs late, so go by the match number the field calls.'));
+
+      const ol = el('ol', 'h2h-list');
+      ours.forEach(m => {
+        const li = el('li', `match us-${m.side}`); li.id = `m-${m.q}`;
+        const hd = el('div', 'match-head');
+        hd.append(el('b', 'match-q', m.q), el('span', `we ${m.side}`, `We’re ${m.side === 'red' ? 'Red' : 'Blue'}`), el('span', 'match-meta', `Field ${m.f} · ${shortTime(m.t)}`));
+        const sides = el('div', 'sides');
+        [['red', m.red], ['blue', m.blue]].forEach(([s, pair]) => {
+          const box = el('div', `ally ${s}`); box.append(el('p', 'ally-label', s === 'red' ? 'Red' : 'Blue'));
+          pair.forEach(n => {
+            const r = roster.get(n) || { name: '', org: '' };
+            const tm = el('div', 'tm' + (n === team.number ? ' me' : ''));
+            tm.append(el('b', '', n)); if (r.name) tm.append(el('span', 'tm-name', r.name)); if (r.org) tm.append(el('span', 'tm-org', r.org));
+            box.append(tm);
+          });
+          sides.append(box);
+        });
+        li.append(hd, sides); ol.append(li);
+      });
+      sec.append(ol); c.append(sec);
+    }
+
+    // Every match, colored by side, ours highlighted.
+    if (e.matches && e.matches.length) {
+      const det = fold('all', 'Full match list', e.matches.length);
+      const tbl = el('div', 'all-list'); tbl.setAttribute('role', 'table'); tbl.setAttribute('aria-label', `All ${e.matches.length} matches`);
+      const hd = el('div', 'all-row all-head'); hd.setAttribute('role', 'row');
+      [['Match'], ['Listed'], ['Red', 'red'], ['Blue', 'blue']].forEach(([t, s]) => { const h = el('span', s ? `a-side ${s}` : ''); h.setAttribute('role', 'columnheader'); if (s) h.append(side(s)); else h.textContent = t; hd.append(h); });
+      tbl.append(hd);
+      e.matches.forEach(([q, t, f, r1, r2, b1, b2]) => {
+        const row = el('div', 'all-row' + ([r1, r2, b1, b2].includes(team.number) ? ' is-ours' : '')); row.setAttribute('role', 'row');
+        const cell = (cls, ...kids) => { const s = el('span', cls); s.setAttribute('role', 'cell'); s.append(...kids); return s; };
+        const pair = (a, b) => [a, b].map(n => el('span', n === team.number ? 'a-team me' : 'a-team', n));
+        row.append(cell('', el('b', '', q)), cell('', el('span', 'a-time', shortTime(t)), el('small', '', `Field ${f}`)), cell('a-side red', ...pair(r1, r2)), cell('a-side blue', ...pair(b1, b2)));
+        tbl.append(row);
+      });
+      det.append(tbl); c.append(det);
+    }
+
+    // Who's here, by school.
+    if (roster.size) {
+      const out = new Set((e.out || []).map(code => (d.teams.find(t => t.code === code) || {}).number).filter(Boolean));
+      const playing = e.matches && e.matches.length ? new Set(e.matches.flatMap(r => r.slice(3))) : null;
+      const here = [...roster.entries()].filter(([n]) => !out.has(n) && (!playing || playing.has(n)));
+      const det = fold('teams', 'Teams here', here.length);
+      const orgs = new Map(); here.forEach(([n, t]) => { if (!orgs.has(t.org)) orgs.set(t.org, []); orgs.get(t.org).push([n, t.name]); });
+      const box = el('div', 'teams-here');
+      orgs.forEach((list, org) => {
+        const g = el('div', 'org'); g.append(el('p', 'org-name', `${org} · ${list.length}`));
+        const ul = el('ul'); list.forEach(([n, name]) => { const li = el('li', n === team.number ? 'me' : ''); li.append(el('b', '', n), el('span', '', name)); ul.append(li); });
+        g.append(ul); box.append(g);
+      });
+      det.append(box);
+      const gone = [...out].filter(n => roster.has(n));
+      if (gone.length) det.append(el('p', 'teams-out', `Not competing today: ${gone.map(label).join(', ')}.`));
+      c.append(det);
+    }
+
+    if (e.schedule && e.schedule.length) {
+      const det = fold('agenda', 'Day agenda'); const ol = el('ol', 'agenda');
+      e.schedule.forEach(([t, what]) => { const li = el('li'); li.append(el('span', 'sched-time', t), el('span', '', what)); ol.append(li); });
+      det.append(ol); c.append(det);
+    }
+
+    const det = fold('logistics', 'Address, parking and notes');
+    const box = el('div', 'logistics');
+    const addr = el('p', 'address'); addr.append(el('b', '', street(e.address)), document.createTextNode(`, ${city(e.address)}`)); box.append(addr);
+    if (e.parking) box.append(el('p', 'parking', e.parking));
+    box.append(times(e));
+    const nt = notes(e); if (nt) box.append(nt);
+    const dir = el('div', 'actions'); const a = el('a', 'btn quiet', 'Directions'); a.href = maps(e.address); a.target = '_blank'; a.rel = 'noopener noreferrer'; dir.append(a); box.append(dir);
+    det.append(box); c.append(det);
+  }
+
+  let openFolds = new Set();
   function renderPlates() {
     const box = $('#plates'); box.replaceChildren();
     d.teams.forEach(t => {
@@ -165,6 +283,7 @@
 
   function render() {
     const next = $('#next'), rest = $('#event-list');
+    openFolds = new Set([...next.querySelectorAll('[data-fold]')].filter(f => f.open).map(f => f.dataset.fold));
     next.replaceChildren(); rest.replaceChildren();
     rest.parentElement.querySelectorAll('.cal-all, .saved').forEach(n => n.remove());
     if (!team) {
@@ -182,6 +301,11 @@
       next.append(c); return;
     }
     const e = list[0], c = el('article', 'card');
+    if (isEventDay(e)) {
+      eventDay(e, c);
+      c.querySelectorAll('[data-fold]').forEach(f => { if (openFolds.has(f.dataset.fold)) f.open = true; });
+      next.append(c);
+    } else {
     c.append(el('p', 'when', `${team.name} · ${whenText(e)}`), el('h2', '', e.name));
     const st = status(e); if (st) c.append(st);
     c.append(el('p', 'date', `${dateText(e)} · ${e.venue}`), times(e));
@@ -192,6 +316,7 @@
     c.append(actions(e));
     const food = el('p', 'note'); food.append(el('b', '', 'Food. '), document.createTextNode(d.food)); c.append(food);
     next.append(c);
+    }
 
     list.slice(1).forEach(ev => {
       const li = el('li'), det = el('details'), sum = el('summary');
